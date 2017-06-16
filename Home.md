@@ -1,7 +1,3 @@
-Welcome to the FERS wiki!
-
-### [Installing FERS](https://github.com/WizeGye/FERS/wiki/Installing-FERS)
-
 ## Introduction
 FERS is the Flexible, Extensible Radar and Sonar Simulator. It aims to simulate the behaviour of next generation radar and sonar systems. FERS has been under active development since March 2006, and is neither feature complete nor fully tested.
 
@@ -20,5 +16,11 @@ FERS works with any arbitrary number of receivers and transmitters (monostatic a
 ## Current Git Projects
 FERS - https://github.com/WizeGye/FERS
 FERS GUI - https://github.com/WizeGye/FERS_GUI
+
+***
+
+### [Installing FERS](https://github.com/WizeGye/FERS/wiki/Installing-FERS)
+
+***
 
 Please use git to log issues and update documentation if you can. The more help we can get to make this more user friendly, the better off we will be for it.
