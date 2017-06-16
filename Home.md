@@ -14,7 +14,7 @@ FERS takes an XML description of a scene, with one or more transmitters, one or 
 FERS works with any arbitrary number of receivers and transmitters (monostatic and multistatic), works with continuous wave and pulsed radar systems, and can simulate a radar using any pulse shape. The simulator currently simulates the amplitude, phase, Doppler and noise effects of a radar system. Simulation of other channel effects (such as multipath, fading, scattering, etc) is currently being considered.
 
 ## Current Git Projects
-FERS - https://github.com/WizeGye/FERS
+FERS - https://github.com/WizeGye/FERS  
 FERS GUI - https://github.com/WizeGye/FERS_GUI
 
 ***
