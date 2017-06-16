@@ -6,13 +6,14 @@ The first step is creating the pulse signal to be used by the transmitter. The m
     % <samp_freq> is the sampling frequency  
     % <amp> is the signal amplitude  
 
-    end_freq_comp = (end_freq - start_freq)/(2*time);  
-    fsamp = samp_freq; % set sampling frequency  
-    dt =1/fsamp; % set sampling interval  
-    dur = time; % set signal duration in seconds  
-    tt=0:dt:dur; % create vector of time samples  
-    psi =2*pi*(100+start_freq*tt+end_freq_comp*tt.*tt); % set argument for chirp function  
-    xx=amp*cos(psi); % modulate signal
+     end_freq_comp = (end_freq - start_freq)/(2*time);  
+     fsamp = samp_freq; % set sampling frequency  
+     dt =1/fsamp; % set sampling interval  
+     dur = time; % set signal duration in seconds  
+     tt=0:dt:dur; % create vector of time samples  
+     psi =2*pi*(100+start_freq*tt+end_freq_comp*tt.*tt); % set argument for chirp function  
+     xx=amp*cos(psi); % modulate signal
+    end
 
 The output of waveform needs to be saved to an HDF5 file as follows:  
 
@@ -83,7 +84,7 @@ This is now put in the same directory as a .fersxml script, and called from with
      </monostatic>
     </platform>
  
-    <platform name="aeroplane2">
+    <platform name="target">
      <motionpath interpolation="linear">
       <positionwaypoint>
        <x>30000</x>
@@ -106,56 +107,57 @@ This is now put in the same directory as a .fersxml script, and called from with
     </platform>
     </simulation>
 
- note line 13 - this is where the h5 file is called, in the creation of the pulse.
- note line 40 - this "pulse" object is used in the creation of a "monostatic" object, along with other
-things such as the antenna.
- lines 48 to 68 define the only target of the simulation - although it is named "aeroplane2" it is a
-stationary target 30km away from our antenna.
- when this file is fed to fers as follows:
-$./fers sim1.fersxml
-an HDF5 file containing the return received by our antenna is produced as output. It will be called
-"Monostat.h5".3. Post-Processing
- The data contained in the HDF5 file can be read in using the Matlab script below:
-function [I Q scale] = loadfersHDF5(name)
-hinfo = hdf5info(name);
-count = round(size(hinfo.GroupHierarchy.Datasets,2)/2);
-numelements = hinfo.GroupHierarchy.Datasets(1).Dims;
-I = zeros(numelements*count,1);
-Q = zeros(numelements*count,1);
-scale = hinfo.GroupHierarchy.Datasets(1).Attributes(3).Value;
-for k = 1:count
-Itemp = hdf5read(hinfo.GroupHierarchy.Datasets(2*k-1));
-Qtemp = hdf5read(hinfo.GroupHierarchy.Datasets(2*k));
-I(1+(k-1)*numelements:k*numelements,1) = Itemp;
-Q(1+(k-1)*numelements:k*numelements,1) = Qtemp;
-end
-end
- To visualize the results, a simple matched filter could be implemented as follows:
-Matlab:
-[Iin Qin scale] = loadfersHDF5('Monostat.h5');
-I_Q_scaled = (Iin + j*Qin)*scale
-matched = conv(I_Q_scaled,sig); %perform "matched filtering"
-figure(1) %plot output of
-matched filter
-magnitude = sqrt( imag(matched).^2 + real(matched.^2) );%get magnitude
-of complex signal
-plot(magnitude(length(sig):length(magnitude))) %ignore last
-bit (overlap of convolution)
-hold on
-Octave:
-load -hdf5 Monostat.h5
-Iin = [chunk_000000_I chunk_000001_I chunk_000002_I chunk_000003_I]';
-Qin= [chunk_000000_Q chunk_000001_Q chunk_000002_Q chunk_000003_Q]';
-I_Q_scaled = (Iin + j*Qin);
-matched = conv(I_Q_scaled,sig); %perform "matched filtering"
-figure(1) %plot output of
-matched filter
-magnitude = sqrt( imag(matched).^2 + real(matched.^2) );%get magnitude
-of complex signalplot(magnitude(length(sig):length(magnitude))) %ignore last
-bit (overlap of convolution)
-hold on
- this should display what is observed at the monostatic antenna: a large spike representing the
-transmitted pulse, followed by the smaller echo of the target.
- remembering that we sampled this at 20khz (see line 9 of sim1.fersxml), the time delay between
-transmittion and return echo should make sense: It should be the time taken for the pulse to travel
-30km to the target and 30km back, at the speed of light
+* **Note "pulse name"** - this is where the h5 file is called, in the creation of the pulse.
+* **Note "monostatic"** - this "pulse" object is used in the creation of a "monostatic" object, along with other things such as the antenna.
+* **Note "target"** defines the only target of the simulation - it is a stationary target 30km away from our antenna.
+
+# Running a FERS Simulation
+
+Go to the folder where you have saved the sim1.fersxml file and call FERS:  
+``$ fers sim1.fersxml``  
+This will produce an HDF5 file containing the return received by our antenna is produced as output. It will be called
+"Monostat.h5".
+
+# Post-Processing
+The data contained in the HDF5 file can be read in using the Matlab script below:  
+    function [I Q scale] = loadfersHDF5(name)  
+     hinfo = hdf5info(name);  
+     count = round(size(hinfo.GroupHierarchy.Datasets,2)/2);  
+     numelements = hinfo.GroupHierarchy.Datasets(1).Dims;  
+     I = zeros(numelements*count,1);  
+     Q = zeros(numelements*count,1);  
+     scale = hinfo.GroupHierarchy.Datasets(1).Attributes(3).Value;  
+     for k = 1:count  
+      Itemp = hdf5read(hinfo.GroupHierarchy.Datasets(2*k-1));  
+      Qtemp = hdf5read(hinfo.GroupHierarchy.Datasets(2*k));  
+      I(1+(k-1)*numelements:k*numelements,1) = Itemp;  
+      Q(1+(k-1)*numelements:k*numelements,1) = Qtemp;  
+     end  
+    end  
+
+To visualize the results, a simple matched filter could be implemented as follows:  
+**Matlab:**
+
+    [Iin Qin scale] = loadfersHDF5('Monostat.h5');  
+    I_Q_scaled = (Iin + j*Qin)*scale  
+    matched = conv(I_Q_scaled,sig); % perform "matched filtering"  
+    figure(1) %plot output of matched filter  
+    magnitude = sqrt( imag(matched).^2 + real(matched.^2) ); % get magnitude of complex signal  
+    plot(magnitude(length(sig):length(magnitude))) % ignore last bit (overlap of convolution)  
+    hold on  
+
+**Octave:**
+
+    load -hdf5 Monostat.h5  
+    Iin = [chunk_000000_I chunk_000001_I chunk_000002_I chunk_000003_I]';  
+    Qin= [chunk_000000_Q chunk_000001_Q chunk_000002_Q chunk_000003_Q]';  
+    I_Q_scaled = (Iin + j*Qin);  
+    matched = conv(I_Q_scaled,sig); % perform "matched filtering"  
+    figure(1) % plot output of matched filter  
+    magnitude = sqrt( imag(matched).^2 + real(matched.^2) ); % get magnitude of complexsignal  
+    plot(magnitude(length(sig):length(magnitude))) % ignore last bit (overlap of convolution)  
+    hold on  
+
+This should display what is observed at the monostatic antenna: a large spike representing the transmitted pulse, followed by the smaller echo of the target.
+
+Remembering that we sampled this at 20khz (see line 9 of sim1.fersxml), the time delay between transmittion and return echo should make sense: It should be the time taken for the pulse to travel 30km to the target and 30km back, at the speed of light
