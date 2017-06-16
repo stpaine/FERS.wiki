@@ -120,6 +120,7 @@ This will produce an HDF5 file containing the return received by our antenna is 
 
 # Post-Processing
 The data contained in the HDF5 file can be read in using the Matlab script below:  
+
     function [I Q scale] = loadfersHDF5(name)  
      hinfo = hdf5info(name);  
      count = round(size(hinfo.GroupHierarchy.Datasets,2)/2);  
@@ -136,7 +137,7 @@ The data contained in the HDF5 file can be read in using the Matlab script below
     end  
 
 To visualize the results, a simple matched filter could be implemented as follows:  
-**Matlab:**
+**Matlab:**  
 
     [Iin Qin scale] = loadfersHDF5('Monostat.h5');  
     I_Q_scaled = (Iin + j*Qin)*scale  
@@ -146,7 +147,7 @@ To visualize the results, a simple matched filter could be implemented as follow
     plot(magnitude(length(sig):length(magnitude))) % ignore last bit (overlap of convolution)  
     hold on  
 
-**Octave:**
+**Octave:**  
 
     load -hdf5 Monostat.h5  
     Iin = [chunk_000000_I chunk_000001_I chunk_000002_I chunk_000003_I]';  
