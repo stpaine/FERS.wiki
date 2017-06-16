@@ -29,7 +29,7 @@ FERS can be build in debug mode by replacing the "cmake ../" with cmake -DCMAKE_
 Note it is advisable use separate build folders for release and debug builds.
 
 # Ubuntu 15+
-Ubuntu 15+ has a few issues with the hdf5 libraries. As a result, we need to manually link to these files.
+Ubuntu 15+ has a few issues with the hdf5 libraries. As a result, we need to manually link to these files. The same files that are required for ubuntu 14 are required for ubuntu 15+.
 
 Install the following prerequisites using ​sudo apt-get install
 * libboost-all-dev
@@ -41,20 +41,18 @@ Install the following prerequisites using ​sudo apt-get install
 * python-all-dev
 * libtinyxml-dev
 
-    ``$ sudo apt-get install libboost-all-dev libfftw3-dev libhdf5-dev libhdf5-serial-dev build-essential cmake cmake-qt-gui python-all-dev libtinyxml-dev``
+These can be installed using:  
 
-Download and extract the FERS zip.
+    $ sudo apt-get install libboost-all-dev libfftw3-dev libhdf5-dev libhdf5-serial-dev build-essential cmake cmake-qt-gui python-all-dev libtinyxml-dev
 
-cd into the extacted directory (by befault: cd fers/)  
+Download and extract the latest FERS code from the main branch. Go into the extracted directory and run the following commands:
+  
 ``$ mkdir build``  
 ``$ cd build``
 
-Open the GUI for cmake using ​cmake-gui in terminal. Set the location of the source
-code to the ‘fers’ folder and the location to build libraries as the ‘build’ folder we
-created. Then click ‘configure’ and select ‘Unix Makefiles’.
+We can try make FERS using ``$ cmake ../`` but it will run into an error. To correct this error, open the GUI for cmake using ``​$ cmake-gui`` in the terminal. If you ran ``$ cmake ../`` before, you wont need to configure the GUI as it would already be configured, if not then set the location of the source code to the ‘fers’ folder and the location to build libraries as the ‘build’ folder we created. Then click ``‘configure’`` and select ``‘Unix Makefiles’``.
 
-Ensure that all of the values in the table contain valid paths as shown below. Use
-locate (filename) in terminal to find the location of specific .so files if they are missing
+Ensure that all of the values in the table contain valid paths as shown below. Use ``$ locate (filename)`` in terminal to find the location of specific ``.so`` files if they are missing. The most common problem is with the HDF5 files which can be found in their default location below:
 
 FERS_LIB_HDF5:  
 ``/usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5.so``  
@@ -62,17 +60,14 @@ FERS_LIB_HDF5_HL:
 ``/usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5_hl.so``
 
 Check ‘Advanced’ and navigate to ‘CMAKE_CXX_FLAGS’. Enter:
--I/usr/include/hdf5/serial/
+``-I/usr/include/hdf5/serial/``
 
-This is the location of the hdf5.h header file. Now click ‘Configure’
-and then ‘Generate’.
+This is the location of the hdf5.h header file. Now click ‘Configure’ and then ‘Generate’.
 
 Navigate to the ‘build’ folder we created earlier in terminal and use the ​make command.
 
-$ make
-
-$ sudo make install
-
-$ sudo ldconfig
+``$ make``  
+``$ sudo make install``  
+``$ sudo ldconfig``
 
 Fers can now be called by simply typing ‘fers’ into the terminal
