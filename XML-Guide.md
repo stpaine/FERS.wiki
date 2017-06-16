@@ -25,7 +25,7 @@ Into the command line.
 2.  An optional xml file containing additional information about the simulation.
 
 ### The input and output data can be in one of two forms:
-1.  CSV (comma-separated values), a text file2. HDF5 (Hierarchical data format), a more efficient binary format, in which the data must be organised in a specific way for FERS to make use of it. See [HERE](https://github.com/WizeGye/FERS/wiki/Generating-Data) for help on generating and reading HDF5 files using octave and matlab.
+1.  CSV (comma-separated values), a text file2. HDF5 (Hierarchical data format), a more efficient binary format, in which the data must be organised in a specific way for FERS to make use of it. See [HERE](https://github.com/WizeGye/FERS/wiki/Basic-Example) for help on generating and reading HDF5 files using octave and matlab.
 
 ### Some notes on I/O:
 * The values in the files represent voltages across a 1 ohm resistor. Thus to calculate the power, one takes the square of the values in the data.
