@@ -62,9 +62,9 @@ FERS_LIB_HDF5_HL:
 Check ‘Advanced’ and navigate to ‘CMAKE_CXX_FLAGS’. Enter:
 ``-I/usr/include/hdf5/serial/``
 
-This is the location of the hdf5.h header file. Now click ‘Configure’ and then ‘Generate’.
+This is the location of the hdf5.h header file. Now click ``‘Configure’`` and then ``‘Generate’``.
 
-Navigate to the ‘build’ folder we created earlier in terminal and use the ​make command.
+Navigate to the ``‘build’`` folder we created earlier in terminal and use the ​make command.
 
 ``$ make``  
 ``$ sudo make install``  
