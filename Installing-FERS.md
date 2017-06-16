@@ -13,15 +13,15 @@ FERS also depends on the cmake system. This system can generate makefiles, VC++ 
 
 To make sure you have the correct libraries, use the line below:
 
-$ sudo apt-get install libboost-all-dev libfftw3-dev libhdf5-dev libhdf5-serial-dev build-essential cmake cmake-qt-gui python-all-dev libtinyxml-dev
+    $ sudo apt-get install libboost-all-dev libfftw3-dev libhdf5-dev libhdf5-serial-dev build-essential cmake cmake-qt-gui python-all-dev libtinyxml-dev
 
 Download and extract the zip.
 
-cd into the extacted directory (by befault: cd fers/)
-$ mkdir build
-$ cd build
-$ cmake ../
-$ make
+cd into the extacted directory (by befault: cd fers/)  
+``$ mkdir build``  
+``$ cd build``  
+``$ cmake ../``  
+``$ make``  
 
 A "fers" binary will be then be placed in the "src" directory which can be copied to a location of your choice.
 
@@ -32,23 +32,22 @@ Note it is advisable use separate build folders for release and debug builds.
 Ubuntu 15+ has a few issues with the hdf5 libraries. As a result, we need to manually link to these files.
 
 Install the following prerequisites using ​sudo apt-get install
-● libboost-all-dev
-● libfftw3-dev
-● libhdf5-dev
-● libhdf5-serial-dev
-● cmake
-● cmake-qt-gui
-● python-all-dev
-● libtinyxml-dev
+* libboost-all-dev
+* libfftw3-dev
+* libhdf5-dev
+* libhdf5-serial-dev
+* cmake
+* cmake-qt-gui
+* python-all-dev
+* libtinyxml-dev
 
-$ sudo apt-get install libboost-all-dev libfftw3-dev libhdf5-dev libhdf5-serial-dev build-essential
-cmake cmake-qt-gui python-all-dev libtinyxml-dev 
+    ``$ sudo apt-get install libboost-all-dev libfftw3-dev libhdf5-dev libhdf5-serial-dev build-essential cmake cmake-qt-gui python-all-dev libtinyxml-dev``
 
 Download and extract the FERS zip.
 
-cd into the extacted directory (by befault: cd fers/)
-$ mkdir build
-$ cd build
+cd into the extacted directory (by befault: cd fers/)  
+``$ mkdir build``  
+``$ cd build``
 
 Open the GUI for cmake using ​cmake-gui in terminal. Set the location of the source
 code to the ‘fers’ folder and the location to build libraries as the ‘build’ folder we
@@ -57,10 +56,10 @@ created. Then click ‘configure’ and select ‘Unix Makefiles’.
 Ensure that all of the values in the table contain valid paths as shown below. Use
 locate (filename) in terminal to find the location of specific .so files if they are missing
 
-FERS_LIB_HDF5:
-/usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5.so
-FERS_LIB_HDF5_HL:
-/usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5_hl.so
+FERS_LIB_HDF5:  
+``/usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5.so``  
+FERS_LIB_HDF5_HL:  
+``/usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5_hl.so``
 
 Check ‘Advanced’ and navigate to ‘CMAKE_CXX_FLAGS’. Enter:
 -I/usr/include/hdf5/serial/
