@@ -66,8 +66,6 @@ This is now put in the same directory as a .fersxml script, and called from with
 
 # Creating Basic FERS XML File
 
-
-    "sim1.fersxml" below: 
     <!--Simulation input file. Monostatic, flying target-->
     <?xml version="1.0" ?>
     <!DOCTYPE simulation SYSTEM "../../fers-xml.dtd">
@@ -189,6 +187,8 @@ To visualize the results, a simple matched filter could be implemented as follow
     magnitude = sqrt( imag(matched).^2 + real(matched.^2) ); % get magnitude of complexsignal  
     plot(magnitude(length(sig):length(magnitude))) % ignore last bit (overlap of convolution)  
     hold on  
+
+Note: the variable 'sig' is from the signal that was generated previously.
 
 This should display what is observed at the monostatic antenna: a large spike representing the transmitted pulse, followed by the smaller echo of the target.
 
