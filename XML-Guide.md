@@ -73,7 +73,6 @@ NOTE: "(bool)" must be either "true" or "false" wherever it is used.
 # 7. Timing/Clocks
     <timing name=clock_name synconpulse="(bool)">
       <frequency>clock_freq</frequency>
-      <jitter>jitter_value</jitter>
       <noise_entry>
       <alpha>alpha_value</alpha>
       <weight></weight>
