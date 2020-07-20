@@ -11,15 +11,15 @@ FERS is under development as part of an ongoing project at the Radar Remote Sens
 ## What FERS Does
 FERS takes an XML description of a scene, with one or more transmitters, one or more receivers and zero or more targets. Using the parameters (such as sample rate, carrier frequency, etc) defined in the XML script, FERS generates the waveform that the receivers will see.
 
-FERS works with any arbitrary number of receivers and transmitters (monostatic and multistatic), works with continuous wave and pulsed radar systems, and can simulate a radar using any pulse shape. The simulator currently simulates the amplitude, phase, Doppler and noise effects of a radar system. Simulation of other channel effects (such as multipath, fading, scattering, etc) is currently being considered. For more information, see [HERE](https://github.com/WizeGye/FERS/wiki/Basic-Example).
+FERS works with any arbitrary number of receivers and transmitters (monostatic and multistatic), works with continuous wave and pulsed radar systems, and can simulate a radar using any pulse shape. The simulator currently simulates the amplitude, phase, Doppler and noise effects of a radar system. Simulation of other channel effects (such as multipath, fading, scattering, etc) is currently being considered. For more information, see [HERE](https://github.com/stpaine/FERS/wiki/Basic-Example).
 
 ## Current Git Projects
-FERS - https://github.com/WizeGye/FERS  
-FERS GUI - https://github.com/WizeGye/FERS_GUI
+FERS - https://github.com/stpaine/FERS  
+FERS GUI - https://github.com/stpaine/FERS_GUI
 
 ***
 
-### [Installing FERS](https://github.com/WizeGye/FERS/wiki/Installing-FERS)
+### [Installing FERS](https://github.com/stpaine/FERS/wiki/Installing-FERS)
 
 ***
 
