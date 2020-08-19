@@ -1,4 +1,5 @@
-# Ubuntu 14.04
+# Local Installation
+## Ubuntu 14.04
 
 FERS depends on a number of external libraries, which you need to install before attempting to build FERS. The libraries you need to have installed are:
 
@@ -28,7 +29,7 @@ A "fers" binary will be then be placed in the "src" directory which can be copie
 FERS can be build in debug mode by replacing the "cmake ../" with cmake -DCMAKE_BUILD_TYPE=Debug ../
 Note it is advisable use separate build folders for release and debug builds.
 
-# Ubuntu 15+
+## Ubuntu 15+
 Ubuntu 15+ has a few issues with the hdf5 libraries. As a result, we need to manually link to these files. The same files that are required for ubuntu 14 are required for ubuntu 15+.
 
 Install the following prerequisites using ​sudo apt-get install
@@ -70,4 +71,49 @@ Navigate to the ‘build’ folder we created earlier in terminal and use the �
 ``$ sudo make install``  
 ``$ sudo ldconfig``
 
-Fers can now be called by simply typing ‘fers’ into the terminal
+FERS can now be called by simply typing ‘fers’ into the terminal
+
+# Virtual Machine Installation
+As an alternative to a local installation, a virtual machine can be set up with a headless instance of Ubuntu Server 14.04.6 and SSH access, to act as a virtual FERS server.
+
+## VirtualBox Config
+1. Create a new VirtualBox instance with a 50 GB fixed-size VDI hard drive. Allocate cores.
+2. Install Ubuntu Server 14.04.6, without LVM. Install OpenSSH server.
+3. Once logged in, update system packages then shutdown.
+```
+sudo apt-get update
+sudo apt-get upgrade
+```
+4. Open Network Settings -> Adapter 1 -> Advanced -> Port Forwarding -> Add Rule
+	- Name: SSH
+	- Protocol: TCP
+	- Host IP: 127.0.0.1
+	- Host Port: 5678
+	- Guest IP: 10.0.2.15
+	- Guest Port: 22
+5. Test SSH connection:
+```
+ssh -p 5678 username@127.0.0.1
+```
+6. Copy public SSH key to server, to avoid password prompt:
+```
+ssh-copy-id -p 5678 -i /public/key/path.pub username@127.0.0.1
+```
+
+## Installing FERS
+- Install prerequisites:
+```
+sudo apt-get install -y git libboost-all-dev libfftw3-dev libhdf5-dev libhdf5-serial-dev build-essential cmake libtinyxml-dev
+```
+- Clone and build FERS:
+```
+cd
+git clone https://github.com/stpaine/FERS.git
+cd FERS
+mkdir build
+cd build
+cmake ..
+make -j
+sudo make install
+sudo ldconfig
+```
