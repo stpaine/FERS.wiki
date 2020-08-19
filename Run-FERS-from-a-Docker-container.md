@@ -1,5 +1,4 @@
 # The easy way using Docker 
-By Simon Lewis
 
 The following has been tested using Debian (Ubuntu 20)	
 
