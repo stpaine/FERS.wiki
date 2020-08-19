@@ -20,6 +20,7 @@ FERS GUI - https://github.com/stpaine/FERS_GUI
 ***
 
 ### [Installing FERS](https://github.com/stpaine/FERS/wiki/Installing-FERS)
+### [Run a prebuilt FERS Docker container](https://github.com/stpaine/FERS/wiki/Run-FERS-from-a-Docker-container)
 
 ***
 
