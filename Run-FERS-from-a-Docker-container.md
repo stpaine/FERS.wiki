@@ -24,7 +24,7 @@ cntrl-d
 
 **Run a fers experiment using exec** (runs without having to enter container from any path on your local system - assuming correct files are in FersIO). Make sure to first place your simulation.fersxml and pulse.h5 file inside the mounted directory. Any paths in your ‘my_sim.fersxml’ should point to the working directory ‘./’. Note, the first fers below is the name of the container (if you named it differently), and the second invokes fers. The output will be available in your local mounted directory (FersIO in the example case).
 
-`sudo docker exec fers fers ‘my_sim.fersxml’`
+`sudo docker exec fers fers my_sim.fersxml`
 
 You should see the FERS output printed to your stdio. 
 
