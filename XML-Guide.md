@@ -100,13 +100,26 @@ NOTE: "(bool)" must be either "true" or "false" wherever it is used.
 * The pulse repetition frequency will be rounded down to an even number of samples).
 
 # 9. Multipath Surfaces
+A single purely specular multipath surface is supported. Moreover, the surface is defined by the cartesian plane equation ![nxx+nyy+nzz+d=0](https://latex.codecogs.com/svg.latex?\normal&space;ax+by+cz+d=0), where in the case of FERS ![a=nx](https://latex.codecogs.com/svg.latex?\normal&space;a=nx),   ![b=ny](https://latex.codecogs.com/svg.latex?\normal&space;b=ny) and ![c=nz](https://latex.codecogs.com/svg.latex?\normal&space;c=nz). For example, to define the multipath surface in the xy-plane then ![a=0](https://latex.codecogs.com/svg.latex?\normal&space;a=0), ![b=0](https://latex.codecogs.com/svg.latex?\normal&space;b=0), ![z=1](https://latex.codecogs.com/svg.latex?\normal&space;c=1), and ![d=0](https://latex.codecogs.com/svg.latex?\normal&space;d=0). 
+
+The units are in meters [m].
+
+The roughness factor is a normalised value between 0 and 1, where 0 is infinitely rough and 1 is perfectly smooth.
+
     <multipath>
-      <factor>reflecting_factor</factor>
-      <nx>something_x</nx>
-      <ny>something_y</ny>
-      <nz>something_z</nz>
-      <d>maybe_distance?</d>
+      <factor>roughness_factor</factor>
+      <nx>a</nx>
+      <ny>b</ny>
+      <nz>c</nz>
+      <d>d</d>
     </multipath>
+  
+ ### Good to know:
+* According to Marc Brooker's thesis, the FERS multipath implementation also models polarization effects .
+  
+ ### Warning:
+* It has been noted that FERS tends to throw a segmentation fault when a multipath surface is defined.
+
 
 # 10. Monostatics
     <monostatic name=mono_name type=trans_type antenna=antenna_name pulse=pulse_name timing=clock_name>
