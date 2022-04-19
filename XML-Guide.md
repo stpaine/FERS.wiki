@@ -83,7 +83,7 @@ where <img src="https://render.githubusercontent.com/render/math?math=\beta=\[0,
       <frequency>clock_freq</frequency> 	        <!-- [Hz] -->
       <noise_entry>
       <alpha>alpha_value</alpha>
-      <weight>noise_intensity</weight>		        <!-- [dBc/Hz] -->
+      <weight>noise_intensity</weight>                  <!-- [dBc/Hz] -->
       </noise_entry>
       <freq_offset>frequency_offset</freq_offset> 	<!-- [Hz] -->
       <phase_offset>phase_offset</phase_offset> 	<!-- [radians] -->
