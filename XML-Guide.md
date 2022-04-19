@@ -107,7 +107,7 @@ where <img src="https://render.githubusercontent.com/render/math?math=\beta=\[0,
 * The pulse repetition frequency will be rounded down to an even number of samples).
 
 # 9. Multipath Surfaces
-A single purely specular multipath surface is supported. Moreover, the surface is defined by the cartesian plane equation ![nxx+nyy+nzz+d=0](https://latex.codecogs.com/svg.latex?\normal&space;ax+by+cz+d=0), where in the case of FERS ![a=nx](https://latex.codecogs.com/svg.latex?\normal&space;a=nx),   ![b=ny](https://latex.codecogs.com/svg.latex?\normal&space;b=ny) and ![c=nz](https://latex.codecogs.com/svg.latex?\normal&space;c=nz). For example, to define the multipath surface in the xy-plane then ![a=0](https://latex.codecogs.com/svg.latex?\normal&space;a=0), ![b=0](https://latex.codecogs.com/svg.latex?\normal&space;b=0), ![z=1](https://latex.codecogs.com/svg.latex?\normal&space;c=1), and ![d=0](https://latex.codecogs.com/svg.latex?\normal&space;d=0). 
+A single purely specular multipath surface is supported. Moreover, the surface is defined by the cartesian plane equation ![nxx+nyy+nzz+d=0](https://latex.codecogs.com/svg.latex?\normal&space;ax+by+cz+d=0). For example, to define the multipath surface in the xy-plane then ![a=0](https://latex.codecogs.com/svg.latex?\normal&space;a=0), ![b=0](https://latex.codecogs.com/svg.latex?\normal&space;b=0), ![z=1](https://latex.codecogs.com/svg.latex?\normal&space;c=1), and ![d=0](https://latex.codecogs.com/svg.latex?\normal&space;d=0). 
 
 The units are in meters [m].
 
