@@ -80,10 +80,10 @@ Phase noise is modelled using power law spectral densities of phase fluctuations
 where <img src="https://render.githubusercontent.com/render/math?math=\beta=\[0,1,2,3,4]">  associated with the noise types [white PM, flicker PM, white FM, flicker FM, random walk FM], respectively. Note that FERS specifies the phase noise intensity term <img src="https://render.githubusercontent.com/render/math?math=h(\beta)"> in dBc/Hz where <img src="https://render.githubusercontent.com/render/math?math=\mathcal{L}(f) = 10\log_{10}[\frac{1}{2}S\phi(f)]">.  Also, FERS uses the more standard alpha values (instead of beta) for the various noise types where <img src="https://render.githubusercontent.com/render/math?math=\alpha=2-\beta">.
 
     <timing name=clock_name synconpulse="(bool)">
-      <frequency>clock_freq</frequency> 			<!-- [Hz] -->
+      <frequency>clock_freq</frequency> 	        <!-- [Hz] -->
       <noise_entry>
       <alpha>alpha_value</alpha>
-      <weight>noise_intensity</weight> 				<!-- [dBc/Hz] -->
+      <weight>noise_intensity</weight>		        <!-- [dBc/Hz] -->
       </noise_entry>
       <freq_offset>frequency_offset</freq_offset> 	<!-- [Hz] -->
       <phase_offset>phase_offset</phase_offset> 	<!-- [radians] -->
