@@ -71,22 +71,29 @@ NOTE: "(bool)" must be either "true" or "false" wherever it is used.
 * If type="file", include "filename=nameoffile" as an attribute
 
 # 7. Timing/Clocks
+FERS supports individual clock objects each with their own phase/frequency offsets from the ideal. These clock objects can be associated with individual transmitter and/or receivers. Clock noise can simply be specified as jitter. However, efficient simulation of white and coloured phase noise is also supported.
+
+Phase noise is modelled using power law spectral densities of phase fluctuations in the form  
+
+<img src="https://render.githubusercontent.com/render/math?math=S_\phi\(f)=\sum_{\beta=0}^{4} h(\beta)f^\beta \quad \[\mathrm{rad}^2/\mathrm{Hz}]">,
+
+where <img src="https://render.githubusercontent.com/render/math?math=\beta=\[0,1,2,3,4]">  associated with the noise types [white PM, flicker PM, white FM, flicker FM, random walk FM], respectively. Note that FERS specifies the phase noise intensity term <img src="https://render.githubusercontent.com/render/math?math=h(\beta)"> in dBc/Hz where <img src="https://render.githubusercontent.com/render/math?math=\mathcal{L}(f) = 10\log_{10}[\frac{1}{2}S\phi(f)]">.  Also, FERS uses the more standard alpha values (instead of beta) for the various noise types where <img src="https://render.githubusercontent.com/render/math?math=\alpha=2-\beta">.
+
     <timing name=clock_name synconpulse="(bool)">
-      <frequency>clock_freq</frequency>
+      <frequency>clock_freq</frequency> 			<!-- [Hz] -->
       <noise_entry>
       <alpha>alpha_value</alpha>
-      <weight></weight>
+      <weight>noise_intensity</weight> 				<!-- [dBc/Hz] -->
       </noise_entry>
-      <freq_offset>frequency_offset</freq_offset>
-      <phase_offset>phase_offset</phase_offset>
+      <freq_offset>frequency_offset</freq_offset> 	<!-- [Hz] -->
+      <phase_offset>phase_offset</phase_offset> 	<!-- [radians] -->
     </timing>
 
-## Important:
+### Important:
 * synconpulse="true": The timing error will be reset at the beginning of a new pulse
 * The \freqoffset" node can be replaced with \randomfreqoffset" (its value will be the standard deviation)
 * The \phaseoffset" can be replaced with \randomphaseoffset" (its value will be the standard deviation)
 * If the clock frequency is not specified it will default to the system sampling frequency.
-
 # 8. Transmitters
     <transmitter name=trans_name type=trans_type pulse=pulse_name antenna=antenna_name timing=clock_name>
     </transmitter>
