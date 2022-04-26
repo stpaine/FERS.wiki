@@ -70,7 +70,7 @@ We can try make FERS using ``$ cmake ../`` but it will run into an error. To cor
 ### Without a GUI
 The easiest is to simply pass the build commands directly through to cmake:
 
-    cmake -D FERS_LIB_HDF5="/usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5.so" -D FERS_LIB_HDF5_HL="/usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5_hl.so" -D CMAKE_CXX_FLAGS="I/usr/include/hdf5/serial/" ../
+    cmake -D FERS_LIB_HDF5="/usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5.so" -D FERS_LIB_HDF5_HL="/usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5_hl.so" -D CMAKE_CXX_FLAGS="-I/usr/include/hdf5/serial/" ../
 
 When "making" the project one has to explicitly link the hdf5 libs to the build. As such one has to pass in building flags. Denote a flag using "-D" flag. The text appearing after the flag represents the variale name (e.g. 'FERS_LIB_HDF5') followed by an "=" and the path enclosed in quotation marks.
 
