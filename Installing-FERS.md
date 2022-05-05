@@ -96,6 +96,3 @@ Navigate to the ‘build’ folder we created earlier in terminal and use the �
     sudo ldconfig
 
 FERS can now be called by simply typing ‘fers’ into the terminal
-
-# Virtual Machine Installation
-As an alternative to a local installation, a virtual machine can be set up with a headless instance of Ubuntu Server 14.04.6 and SSH access, to act as a virtual FERS server.
