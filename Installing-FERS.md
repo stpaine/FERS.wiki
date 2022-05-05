@@ -8,8 +8,7 @@ NOTE: You can also use windows 10's new Windows Subsystem for Linux (WSL) and ru
 
 Before following the steps below, please make sure you have run the standard apt updates:
 
-    sudo apt update  
-    sudo apt upgrade
+    sudo apt update && sudo apt upgrade
 
 ***
 
