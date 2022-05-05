@@ -193,3 +193,6 @@ Note: the variable 'sig' is from the signal that was generated previously.
 This should display what is observed at the monostatic antenna: a large spike representing the transmitted pulse, followed by the smaller echo of the target.
 
 Remembering that we sampled this at 20khz (see line 9 of sim1.fersxml), the time delay between transmittion and return echo should make sense: It should be the time taken for the pulse to travel 30km to the target and 30km back, at the speed of light
+
+# Next Steps: FERS Tutorial
+See the `tutorial_notebook.ipynb` in `FERS/tutorials`.
