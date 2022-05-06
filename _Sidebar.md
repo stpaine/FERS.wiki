@@ -1,5 +1,6 @@
 ### [Home](https://github.com/WizeGye/FERS/wiki/Home)  
 ### [Installing FERS](https://github.com/WizeGye/FERS/wiki/Installing-FERS)  
-### [Basic Example](https://github.com/WizeGye/FERS/wiki/Basic-Example)  
+### [Monostatic Example](https://github.com/WizeGye/FERS/wiki/Monostatic-Example)
+### [Bistatic Example](https://github.com/WizeGye/FERS/wiki/Bistatic-Example)
 ### [XML Guide](https://github.com/WizeGye/FERS/wiki/XML-Guide)  
 ### [FERS GUI](https://github.com/WizeGye/FERS_GUI)
