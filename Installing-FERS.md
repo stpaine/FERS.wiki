@@ -13,7 +13,7 @@ Before following the steps below, please make sure you have run the standard apt
 ***
 
 ## Ubuntu 14.04
-
+**Step 1**
 FERS depends on a number of external libraries, which you need to install before attempting to build FERS. The libraries you need to have installed are:
 
 * Boost (at least boost::threads, boost::system and boost::random header) which is available freely from http://www.boost.org
@@ -29,9 +29,12 @@ To make sure you have the correct libraries, use the line below:
 
     sudo apt-get install libboost-all-dev libfftw3-dev libhdf5-dev libhdf5-serial-dev build-essential cmake cmake-qt-gui python-all-dev libtinyxml-dev
 
+**Step 2**
 Download and extract the zip.
 
-cd into the extacted directory (by befault: cd fers/)  
+**Step 3**
+cd into the extacted directory:  
+
     mkdir build  
     cd build  
     cmake ../  
@@ -39,10 +42,17 @@ cd into the extacted directory (by befault: cd fers/)
 
 A "fers" binary will be then be placed in the "src" directory which can be copied to a location of your choice.
 
-FERS can be build in debug mode by replacing the "cmake ../" with cmake -DCMAKE_BUILD_TYPE=Debug ../
+**Step 4**
+The next step is to install the binary such that it can be called from any location:
+
+    sudo make install  
+    sudo ldconfig
+
+Note: FERS can be build in debug mode by replacing the "cmake ../" with cmake -DCMAKE_BUILD_TYPE=Debug ../
 Note it is advisable use separate build folders for release and debug builds.
 
 ## Ubuntu 15+
+**Step 1**
 Ubuntu 15+ has a few issues with the hdf5 libraries. As a result, we need to manually link to these files. The same files that are required for ubuntu 14 are required for ubuntu 15+.
 
 Install the following prerequisites using ​sudo apt-get install
@@ -59,6 +69,7 @@ These can be installed using:
 
     sudo apt-get install libboost-all-dev libfftw3-dev libhdf5-dev libhdf5-serial-dev build-essential cmake cmake-qt-gui python-all-dev libtinyxml-dev
 
+**Step 2**
 Download and extract the latest FERS code from the main branch. Go into the extracted directory and run the following commands:
   
     mkdir build  
@@ -66,6 +77,7 @@ Download and extract the latest FERS code from the main branch. Go into the extr
 
 We can try make FERS using ``$ cmake ../`` but it will run into an error. To correct this error, we need to pass the correct lib locations to cmake. If things are all default, we can use the locations mentioned below, however, to quickly locate the files, use ``$ locate filename`` in terminal to find the location of specific .so files if they are missing. To use the ``$ locate`` command, you first need to index things using ``$ sudo updatedb``.
 
+**Step 3**
 ### Without a GUI
 The easiest is to simply pass the build commands directly through to cmake:
 
@@ -88,6 +100,7 @@ Check ‘Advanced’ and navigate to ‘CMAKE_CXX_FLAGS’. Enter:
 
 This is the location of the hdf5.h header file. Now click ‘Configure’ and then ‘Generate’.
 
+**Step 4**
 Navigate to the ‘build’ folder we created earlier in terminal and use the ​make command.
 
     make  
