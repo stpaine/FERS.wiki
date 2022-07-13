@@ -496,6 +496,36 @@ Now that we have the simulation files, we can run the simulation. Go to the fold
 This will produce an HDF5 file containing the return received by our antennas is produced as output. These two files will be called "ref.h5" and "surv.h5".
 
 # Post-Processing
+## Read Simulation Data and Plot Range-Doppler Map
+
+    clc; clear all; close all;
+
+    % h5Import
+    [Ino Qno scale_no] = loadfersHDF5('direct.h5');
+    [Imov Qmov scale_mov] = loadfersHDF5('echo.h5');
+    I_Qmov = Imov + j*Qmov;
+    I_Qmov = I_Qmov.*scale_mov;
+    I_Qno = Ino + j*Qno;
+    I_Qno = I_Qno.*scale_no;
+    I_Qmov=I_Qmov-I_Qno;
+
+    % run_ard
+    fs = 500000;
+    dopp_bins = 200;
+    delay = 133e-6;
+
+    s1 = I_Qmov;
+    s2 = I_Qno;
+
+    y = ard_plot(s1,s2,fs,dopp_bins,delay);
+
+**
+Note: 
+* The parameters need to be adjusted based on the simulation parameters
+* You need to use the plot and read functions below
+**
+
+## Read data into Matlab
 The data contained in the HDF5 file can be read in using the Matlab script below:  
 
     % Load an HDF5 file produced by FERS
@@ -601,30 +631,6 @@ To visualize the results, a simple matched filter process could be implemented a
       title('Range-Doppler response')
       display('imagesc plot computation')
       toc
-
-### plot_function
-    clc; clear all; close all;
-
-    % h5Import
-    [Ino Qno scale_no] = loadfersHDF5('direct.h5');
-    [Imov Qmov scale_mov] = loadfersHDF5('echo.h5');
-    I_Qmov = Imov + j*Qmov;
-    I_Qmov = I_Qmov.*scale_mov;
-    I_Qno = Ino + j*Qno;
-    I_Qno = I_Qno.*scale_no;
-    I_Qmov=I_Qmov-I_Qno;
-
-    % run_ard
-    fs = 500000;
-    dopp_bins = 200;
-    delay = 133e-6;
-
-    s1 = I_Qmov;
-    s2 = I_Qno;
-
-    y = ard_plot(s1,s2,fs,dopp_bins,delay);
-
-**Note: The parameters need to be adjusted based on the simulation parameters**
 
 ## Run all together
     %Remove previous data
