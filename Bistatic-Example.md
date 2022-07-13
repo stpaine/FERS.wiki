@@ -7,9 +7,8 @@ FERS is a simulator for radar systems.
 ## Using FERS
 FERS works from the the command line, and was designed to be used in a Linux environment. Some work has been started towards a GUI, but currently the command-line is still used mostly.
 
-To run a FERS simulation, one simply types:  
+To run a FERS simulation, one simply types the following into the command line:
 ``$ fers [input_file.fersxml]``  
-Into the command line.
 
 ## How FERS works
 **FERS takes as input:**  
@@ -30,25 +29,9 @@ Into the command line.
 * All input and output signals are in base-band i.e. the carrier component is implicit. The Nyquist sampling rate (also specified in the fersxml input file) is thus lowered: you do not need to sample at twice the carrier frequency.
 
 # Creating FERS Input Data
-The first step is creating the pulse signal to be used by the transmitter. The matlab/octave script below generates a chirp signal.  
+**Note: All of the work below is done using Matlab**
 
-    function xx = chirp(start_freq, end_freq, time, samp_freq, amp)  
-    %% generates a chirp signal that increases linearly from <start_freq> to <end_freq> over <time> seconds.  
-    % <samp_freq> is the sampling frequency  
-    % <amp> is the signal amplitude  
-
-     end_freq_comp = (end_freq - start_freq)/(2*time);  
-     fsamp = samp_freq; % set sampling frequency  
-     dt =1/fsamp; % set sampling interval  
-     dur = time; % set signal duration in seconds  
-     tt=0:dt:dur; % create vector of time samples  
-     psi =2*pi*(100+start_freq*tt+end_freq_comp*tt.*tt); % set argument for chirp function  
-     xx=amp*cos(psi); % modulate signal
-    end
-
-The output of waveform needs to be saved to an HDF5 file as follows:  
-
-**Matlab**  
+The first step is creating the signal to be used by the transmitter. The script below generates a Gaussian noise signal and saves it as an HDF5 file.  
 
     sig = randn(1,500000)+j*randn(1,500000);
     I = real(sig);
@@ -60,14 +43,16 @@ The output of waveform needs to be saved to an HDF5 file as follows:
 This is now put in the same directory as a ``.fersxml`` script, and called from within it.
 
 # Creating Basic FERS XML File
-## Separate Reference and Surveillance Files
-There are two ways that this simulation can be achieved. The first is to use two different simulation files, one for the reference channel and one for surveillance channel:
-### Reference File (``ref.fersxml``)
- <!--Simulation input file with Rx as (0,0) and height of 116m and Tx as (-6640m,-10763m) and height of 1056m.  Flying target at 
- (19018m,3204m) and height 5000m at
- t = 0s and at (19012m,3197m) and height 5000m at t = 1s-->
+## 1. Separate Reference and Surveillance Files
 
+There are two ways that this simulation can be achieved. 
+The first is to use two different simulation files, one for the reference channel and one for surveillance channel:
+
+### Reference File [ref.fersxml]
+
+<!--Simulation of surveillance channel-->
  <!DOCTYPE simulation SYSTEM "../../fers-xml.dtd">
+
  <simulation name="Sim1">
    <parameters>
      <starttime>0</starttime>
@@ -132,11 +117,10 @@ There are two ways that this simulation can be achieved. The first is to use two
    </platform>
  </simulation>
 
-### Surveillance File (``surv.fersxml``)
-<!--Simulation input file with Rx as (0,0) and height of 116m and Tx as (-6640m,-10763m) and height of 1056m.  Flying target at (19018m,3204m) and height 5000m at
-t = 0s and at (19012m,3197m) and height 5000m at t = 1s-->
-
+### Surveillance File [surv.fersxml]
+<!--Simulation of reference channel-->
 <!DOCTYPE simulation SYSTEM "../../fers-xml.dtd">
+
 <simulation name="sim1">
   <parameters>
     <starttime>0</starttime>
