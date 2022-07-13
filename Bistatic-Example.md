@@ -244,7 +244,7 @@ The first is to use two different simulation files, one for the reference channe
     </platform>
     </simulation>
 
-## Combined Reference and Surveillance File
+## 2. Combined Reference and Surveillance File
 If you want to use a single file for a more realistic simulation, i.e. where the direct path interference is present in the surveillance channel, use a single reference and surveillance file as shown:
 ### Single File [bistatic.fersxml]
     <?xml version="1.0"?>
