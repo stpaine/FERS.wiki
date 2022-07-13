@@ -49,207 +49,444 @@ There are two ways that this simulation can be achieved.
 The first is to use two different simulation files, one for the reference channel and one for surveillance channel:
 
 ### Reference File [ref.fersxml]
-
-<!--Simulation of surveillance channel-->
- <!DOCTYPE simulation SYSTEM "../../fers-xml.dtd">
-
- <simulation name="Sim1">
-   <parameters>
+    <!--Simulation of reference channel with Rx as (0,0) and height of 116m and Tx as (-6640m,-10763m) and height of 1056m. Flying target 
+    at (19018m,3204m) and height 5000m at t = 0s and at (19012m,3197m) and height 5000m at t = 1s-->
+    <!DOCTYPE simulation SYSTEM "../../fers-xml.dtd">
+    <simulation name="Sim1">
+    
+    <parameters>
      <starttime>0</starttime>
      <endtime>1</endtime>
      <rate>500000</rate>
      <export binary="true" csvbinary="false" xml="false"/>
-   </parameters>
+    </parameters>
 
-   <pulse name="pulse1" type="file" filename="waveform.h5">
+    <pulse name="pulse1" type="file" filename="waveform.h5">
      <power>10e3</power>
      <carrier>89e6</carrier> <!-- VHF Band -->
-   </pulse>
+    </pulse>
 
-   <timing name="clock">
-   <frequency>89e6</frequency>
-   </timing>
+    <timing name="clock">
+     <frequency>89e6</frequency>
+    </timing>
 
-   <antenna name="isotropic" pattern="isotropic">
-   </antenna>
+    <antenna name="isotropic" pattern="isotropic">
+    </antenna>
 
-   <platform name="Transmitter">
+    <platform name="Transmitter">
      <motionpath>
-       <positionwaypoint>
-       	<x>-6440</x>
- 	<y>-10760</y>
-	<altitude>1056</altitude>
-	<time>0</time>
-       </positionwaypoint>
-     </motionpath>
-     <fixedrotation>
-       <startazimuth>0.0</startazimuth>
-       <startelevation>0</startelevation>
-       <azimuthrate>0</azimuthrate>
-       <elevationrate>0</elevationrate>
-     </fixedrotation>
-     <transmitter name="Tx" type="pulsed" antenna="isotropic" pulse="pulse1" timing="clock">      
-       <prf>1</prf> <!-- make this 0.1 for a 10s simulation-->
-     </transmitter>
-   </platform>
-
-   <platform name="Reference_Rx">
-     <motionpath>
-       <positionwaypoint>
- 	<x>0.0</x>
- 	<y>0.0</y>
- 	<altitude>116.0</altitude>
- 	<time>0</time>
-       </positionwaypoint>
-     </motionpath>
-     <fixedrotation>
-       <startazimuth>0</startazimuth>
-       <startelevation>0</startelevation>
-       <azimuthrate>0</azimuthrate>
-       <elevationrate>0</elevationrate>
-     </fixedrotation>
-     <receiver name="ref" type="pulsed" antenna="isotropic" pulse="pulse1" timing="clock">      
-       <window_skip>0</window_skip>
-       <window_length>1</window_length> <!-- make this 10 for a 10s simulation--> 
-       <prf>1</prf> <!-- make this 0.1 for a 10s simulation-->
-       <noise_temp>100</noise_temp>
-     </receiver>
-   </platform>
- </simulation>
-
-### Surveillance File [surv.fersxml]
-<!--Simulation of reference channel-->
-<!DOCTYPE simulation SYSTEM "../../fers-xml.dtd">
-
-<simulation name="sim1">
-  <parameters>
-    <starttime>0</starttime>
-    <endtime>1</endtime>
-    <rate>500000</rate>
-    <export binary="true" csvbinary="false" xml="false"/>
-  </parameters>
-
-  <pulse name="pulse1" type="file" filename="waveform.h5">
-    <power>10e3</power>
-    <carrier>89e6</carrier> <!-- VHF Band -->
-  </pulse>
-
-  <timing name="clock">
-  <frequency>89e6</frequency>
-  </timing>
-
-  <antenna name="isotropic" pattern="isotropic">
-  </antenna>
-
-  <platform name="Transmitter">
-    <motionpath>
       <positionwaypoint>
-	<x>-6440</x>
-	<y>-10760</y>
-	<altitude>1056</altitude>
-	<time>0</time>
+       <x>-6440</x>
+       <y>-10760</y>
+       <altitude>1056</altitude>
+       <time>0</time>
       </positionwaypoint>
-    </motionpath>
-    <fixedrotation>
+     </motionpath>
+     <fixedrotation>
       <startazimuth>0.0</startazimuth>
       <startelevation>0</startelevation>
       <azimuthrate>0</azimuthrate>
       <elevationrate>0</elevationrate>
-    </fixedrotation>
-    <transmitter name="Tx" type="pulsed" antenna="isotropic" pulse="pulse1" timing="clock">      
+     </fixedrotation>
+     <transmitter name="Tx" type="pulsed" antenna="isotropic" pulse="pulse1" timing="clock">      
       <prf>1</prf> <!-- make this 0.1 for a 10s simulation-->
-    </transmitter>
-  </platform>
+     </transmitter>
+    </platform>
 
-  <platform name="Surveilance_Rx">
-    <motionpath>
+    <platform name="Reference_Rx">
+     <motionpath>
       <positionwaypoint>
-	<x>0.0</x>
-	<y>0.0</y>
-	<altitude>116.0</altitude>
-	<time>0</time>
+       <x>0.0</x>
+       <y>0.0</y>
+       <altitude>116.0</altitude>
+       <time>0</time>
       </positionwaypoint>
-    </motionpath>
-    <fixedrotation>
+     </motionpath>
+     <fixedrotation>
       <startazimuth>0</startazimuth>
       <startelevation>0</startelevation>
       <azimuthrate>0</azimuthrate>
       <elevationrate>0</elevationrate>
-    </fixedrotation>
-    <receiver name="surv" type="pulsed" antenna="isotropic" pulse="pulse1" timing="clock">      
+     </fixedrotation>
+     <receiver name="ref" type="pulsed" antenna="isotropic" pulse="pulse1" timing="clock">      
       <window_skip>0</window_skip>
       <window_length>1</window_length> <!-- make this 10 for a 10s simulation--> 
       <prf>1</prf> <!-- make this 0.1 for a 10s simulation-->
       <noise_temp>100</noise_temp>
-    </receiver>
-  </platform>
+     </receiver>
+    </platform>
+    </simulation>
 
- <platform name="aeroplane">
-    <motionpath interpolation="cubic">
-    
+### Surveillance File [surv.fersxml]
+    <!--Simulation surveillance channel with Rx as (0,0) and height of 116m and Tx as (-6640m,-10763m) and height of 1056m. Flying target 
+    at (19018m,3204m) and height 5000m at t = 0s and at (19012m,3197m) and height 5000m at t = 1s-->
+    <!DOCTYPE simulation SYSTEM "../../fers-xml.dtd">
+    <simulation name="sim1">
+  
+    <parameters>
+     <starttime>0</starttime>
+     <endtime>1</endtime>
+     <rate>500000</rate>
+     <export binary="true" csvbinary="false" xml="false"/>
+    </parameters>
+
+    <pulse name="pulse1" type="file" filename="waveform.h5">
+     <power>10e3</power>
+     <carrier>89e6</carrier> <!-- VHF Band -->
+    </pulse>
+
+    <timing name="clock">
+    <frequency>89e6</frequency>
+    </timing>
+
+    <antenna name="isotropic" pattern="isotropic">
+    </antenna>
+
+    <platform name="Transmitter">
+     <motionpath>
       <positionwaypoint>
-	<x>2000</x>
-	<y>4300</y>
-	<altitude>1600.0</altitude>
-	<time>0</time>
+       <x>-6440</x>
+       <y>-10760</y>
+       <altitude>1056</altitude>
+       <time>0</time>
       </positionwaypoint>
-      
+     </motionpath>
+     <fixedrotation>
+      <startazimuth>0.0</startazimuth>
+      <startelevation>0</startelevation>
+      <azimuthrate>0</azimuthrate>
+      <elevationrate>0</elevationrate>
+     </fixedrotation>
+     <transmitter name="Tx" type="pulsed" antenna="isotropic" pulse="pulse1" timing="clock">      
+      <prf>1</prf> <!-- make this 0.1 for a 10s simulation-->
+     </transmitter>
+    </platform>
+
+    <platform name="Surveilance_Rx">
+     <motionpath>
       <positionwaypoint>
-	<x>2000</x>
-	<y>4000</y>
-	<altitude>1600.0</altitude>
-	<time>1</time>
+       <x>0.0</x>
+       <y>0.0</y>
+       <altitude>116.0</altitude>
+       <time>0</time>
       </positionwaypoint>
-      
-    </motionpath>    
-    <fixedrotation>
+     </motionpath>
+     <fixedrotation>
+      <startazimuth>0</startazimuth>
+      <startelevation>0</startelevation>
+      <azimuthrate>0</azimuthrate>
+      <elevationrate>0</elevationrate>
+     </fixedrotation>
+     <receiver name="surv" type="pulsed" antenna="isotropic" pulse="pulse1" timing="clock">      
+      <window_skip>0</window_skip>
+      <window_length>1</window_length> <!-- make this 10 for a 10s simulation--> 
+      <prf>1</prf> <!-- make this 0.1 for a 10s simulation-->
+      <noise_temp>100</noise_temp>
+     </receiver>
+    </platform>
+
+    <platform name="aeroplane">
+     <motionpath interpolation="cubic">
+      <positionwaypoint>
+       <x>2000</x>
+       <y>4300</y>
+       <altitude>1600.0</altitude>
+       <time>0</time>
+      </positionwaypoint>
+      <positionwaypoint>
+       <x>2000</x>
+       <y>4000</y>
+       <altitude>1600.0</altitude>
+       <time>1</time>
+      </positionwaypoint>
+     </motionpath>    
+     <fixedrotation>
       <startazimuth>0.0</startazimuth>
       <startelevation>0.0</startelevation>
       <azimuthrate>0</azimuthrate>
       <elevationrate>0</elevationrate>
-    </fixedrotation>
-    <target name="wings">
+     </fixedrotation>
+     <target name="wings">
       <rcs type="isotropic">
-        <value>100</value>
+       <value>100</value>
       </rcs>
-    </target>
-  </platform>
+     </target>
+    </platform>
 
-<platform name="helicopter">
-    <motionpath interpolation="cubic">
-    
+    <platform name="helicopter">
+     <motionpath interpolation="cubic">
       <positionwaypoint>
-	<x>2000</x>
-	<y>8900</y>
-	<altitude>1600.0</altitude>
-	<time>0</time>
+       <x>2000</x>
+       <y>8900</y>
+       <altitude>1600.0</altitude>
+       <time>0</time>
       </positionwaypoint>
-      
       <positionwaypoint>
-	<x>2000</x>
-	<y>9000</y>
-	<altitude>1600.0</altitude>
-	<time>1</time>
+       <x>2000</x>
+       <y>9000</y>
+       <altitude>1600.0</altitude>
+       <time>1</time>
       </positionwaypoint>
-      
-    </motionpath>    
-    <fixedrotation>
+     </motionpath>    
+     <fixedrotation>
       <startazimuth>0.0</startazimuth>
       <startelevation>0.0</startelevation>
       <azimuthrate>0</azimuthrate>
       <elevationrate>0</elevationrate>
-    </fixedrotation>
-    <target name="wings">
+     </fixedrotation>
+     <target name="wings">
       <rcs type="isotropic">
-        <value>100</value>
+       <value>100</value>
       </rcs>
-    </target>
-  </platform>
-</simulation>
+     </target>
+    </platform>
+    </simulation>
 
 ## Combined Reference and Surveillance File
 If you want to use a single file for a more realistic simulation, i.e. where the direct path interference is present in the surveillance channel, use a single reference and surveillance file as shown:
-### Single File (``bistatic.fersxml``)
+### Single File [bistatic.fersxml]
+    <?xml version="1.0"?>
+    <!--Simulation of Tx, Rx, and Target flying in straight line using single .fersxml-->
+    <!--Run 'xmllint --format --recover SingleTarget.fersxml --output SingleTarget.fersxml' to indent file-->
+    <!DOCTYPE simulation SYSTEM "../../fers-xml.dtd">
+    <simulation name="SingleTaget">
+
+    <parameters>
+     <starttime>0</starttime>
+     <endtime>180</endtime> <!-- This is a 180 second simulation -->
+     <c>299792458</c>
+     <rate>204800</rate> <!-- Baseband sample rate of 204.8 KHz -->
+     <adc_bits>16</adc_bits>
+     <interprate>1000</interprate>
+     <oversample>1</oversample>
+     <export binary="true" csv="false" xml="false"/>
+    </parameters>
+    
+    <pulse name="TxWaveform" type="file" filename="../../../Waveforms/txWaveFormNormalised.h5">
+     <power>16400</power> <!-- 10 kW * 2.15 dB (to create EIRP of dipole type pattern) -->
+     <carrier>89e6</carrier>
+    </pulse>
+    <timing name="TxClock">
+     <frequency>204800</frequency> <!-- Sampling at 204.8 KHz -->
+    </timing>
+    <timing name="RxClock">
+     <frequency>204800</frequency> <!-- Sampling at 204.8 KHz -->
+     <random_freq_offset>0.01</random_freq_offset><!-- Approximately 50 ppb, typical for good OCXO -->
+    </timing>
+    
+    <antenna name="RxYagiAntenna" pattern="sinc">
+     <efficiency>1</efficiency> <!-- See the antenna pattern calculator below -->
+     <alpha>5.2481</alpha><!-- 7.2 dBi -->
+     <beta>2</beta>
+     <gamma>3.6</gamma>
+    </antenna>
+  
+    <antenna name="TxIsoAntenna" pattern="isotropic">
+     <efficiency>1</efficiency>
+    </antenna>
+
+    <!-- TxRxBaseLine is 74460m for Tx to Rx-->
+    <platform name="TxPlatform">
+     <motionpath interpolation="static">
+      <positionwaypoint>
+       <x>258804.41</x>
+       <y>6228720.84</y>
+       <altitude>397</altitude>
+       <time>0</time>
+      </positionwaypoint>
+     </motionpath>
+     <fixedrotation>
+      <startazimuth>0</startazimuth>
+      <startelevation>0</startelevation>
+      <azimuthrate>0</azimuthrate>
+      <elevationrate>0</elevationrate>
+     </fixedrotation>
+     <transmitter name="Tx" type="continuous" antenna="TxIsoAntenna" pulse="TxWaveform" timing="TxClock">
+      <prf>0.001</prf>
+     </transmitter>
+    </platform>
+     
+    <platform name="RefRxPlatform">
+     <motionpath interpolation="static">
+      <positionwaypoint>
+       <x>287942.01</x>
+       <y>6297267.09</y>
+       <altitude>241</altitude>
+       <time>0</time>
+      </positionwaypoint>
+     </motionpath>
+     <fixedrotation>
+      <startazimuth>204.2</startazimuth><!-- towards Tx -->
+      <startelevation>0</startelevation><!-- horizontal -->
+      <azimuthrate>0</azimuthrate>
+      <elevationrate>0</elevationrate>
+     </fixedrotation>
+     <receiver name="RefRx" type="continuous" antenna="RxYagiAntenna" timing="RxClock">
+      <prf>0.001</prf>
+      <window_skip>0</window_skip>
+      <window_length>180</window_length>
+      <noise_temp>438.4</noise_temp><!--4 dB NF as per the minimal frontend -->
+    </receiver>
+    </platform>
+    
+    <platform name="SurvRxPlatform">
+     <motionpath interpolation="static">
+      <positionwaypoint>
+       <x>287946.01</x><!-- 6m East of ref antenna (to be pedantic) -->
+       <y>6297267.09</y>
+       <altitude>241</altitude>
+       <time>0</time>
+      </positionwaypoint>
+     </motionpath>
+     <fixedrotation>
+      <startazimuth>125</startazimuth><!-- towards middle of flight path -->
+      <startelevation>10</startelevation><!-- slight upwards -->
+      <azimuthrate>0</azimuthrate>
+      <elevationrate>0</elevationrate>
+     </fixedrotation>
+     <receiver name="SurvRx" type="continuous" antenna="RxYagiAntenna" timing="RxClock">
+      <prf>0.001</prf>
+      <window_skip>0</window_skip>
+      <window_length>180</window_length>
+      <noise_temp>438.4</noise_temp><!--4 dB NF as per the minimal frontend -->
+     </receiver>
+    </platform>
+
+    <platform name="target1Platform">
+     <motionpath interpolation="linear">
+      <positionwaypoint>
+       <x>331995.77</x>
+       <y>6291261.10</y>
+       <altitude>10000.00</altitude>
+       <time>0</time>
+      </positionwaypoint>
+      <positionwaypoint>
+       <x>305242.56</x>
+       <y>6267172.40</y>
+       <altitude>5000.00</altitude>
+       <time>180</time>
+      </positionwaypoint>
+     </motionpath>
+     <fixedrotation>
+      <startazimuth>0.0</startazimuth>
+      <startelevation>0.0</startelevation>
+      <azimuthrate>0</azimuthrate>
+      <elevationrate>0</elevationrate>
+     </fixedrotation>
+     <target name="Target1">
+      <rcs type="isotropic">
+       <value>200</value>
+      </rcs>
+     </target>
+    </platform>
+    </simulation>
+
+**Note: We are using antenna patterns derived using the antenna scrip below:**
+### Antenna Pattern Function
+% polar_dB makes plot of gdb=10*log10(g) versus phi
+% phi       = polar angles over [0,2*pi]
+% gain      = gain (gain is in absolute units)
+% rangedb	= maximum range for the plot
+% increments= increments for the gain circles
+% rays      = number of rays default is 16  use series of 4
+% examples: polar_dB(phi, gain);
+%           polar_dB(phi, gain, 20, 2.5, 16)
+
+% Hakan Cakmak 
+% University of Duisburg-Essen,
+% General and Theoretical Electrical Engineering
+% hakan.cakmak@stud.uni-due.de
+
+function h = polar_dB(phi, gain, rangedb, increments, rays)
+
+if nargin < 5, rays = 16; end
+if nargin < 4, increments = 2.5; end
+if nargin < 3, rangedb = 20; end
+% phi=linspace(0,2*pi,1000); % test
+% gain=(sin(phi));
+if nargin < 2
+    warning('myApp:argChk', 'Not enough input arguments.');
+    help polar_dB; 
+  return;
+end
+
+gain1 = 10 * log10(abs(gain));        % test = (isinf(gain1)-1).*gain1;
+gain1(gain1==-Inf) = -rangedb;        % avoids -Inf's
+gain1 = gain1 .* (gain1 > -rangedb) + (-rangedb) * (gain1 <= -rangedb);      % lowest is rangedb dB
+gain1 = (gain1 + rangedb)/rangedb;                                     % scale to unity max.
+
+x = gain1 .* cos(phi);
+y = gain1 .* sin(phi);
+ 
+%R = 1.2; axis([-R, R, -R, R]);
+
+N0 = 360;
+phi0=linspace(0,2*pi,N0);
+x0 = sin(phi0); % gain circles
+y0 = cos(phi0); 
+
+patch('xdata',x0,'ydata',y0, ...
+     'edgecolor','black','facecolor','w');
+hold on
+%changed coordinates
+h = plot( y, x,'LineStyle','-','color','blue');  %,'LineWidth', 2 
+
+title({'Linear Scale',...
+  sprintf('Range:      %3.2fdB',rangedb),...
+  sprintf('Increments: %3.2fdB',increments)},'horizontalalignment','left');%
+
+c_log=(-rangedb:increments:0);
+c = (c_log)/-rangedb;  
+
+for k=2:length(c_log) %gain circles
+    plot(x0*c(k), y0*c(k),'LineStyle',':','color','black');
+end
+
+for k=1:length(c_log) %gain circles markers 
+    text(0,c(k), sprintf('%.3g dB',c_log(length(c_log)-k+1)),...
+            'horiz', 'center', 'vert', 'middle'); %,'fontsize', 13 
+end
+
+phi_s=linspace(0,2*pi,rays+1);
+x_s = sin(phi_s); % rays
+y_s = cos(phi_s);
+
+for k=1:rays
+    line([x_s(k)/rangedb*increments,x_s(k)],...
+        [y_s(k)/rangedb*increments,y_s(k)],'LineStyle',':','color','black');
+    text(1.1*x_s(k),1.1*y_s(k),...
+        sprintf('%.3g%c',phi_s(k)/pi*180, char(176)),...
+        'horiz', 'center', 'vert', 'middle','Interpreter','None'); %,'fontsize', 15 
+end
+
+axis square;
+axis off
+### Visualising Antenna Pattern
+%% For visualising sinc antenna pattern
+
+% G(thetha) = alpha * ( sin(beta .* theta) / (beta .* theta)) ^ gamma
+
+addpath('polar_dB')
+
+clear;
+
+%currentCharacterEncoding = slCharacterEncoding();
+%slCharacterEncoding('ISO-8859-1');
+
+% Parameters:
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+alpha = 1; %5.2481; %7.2 dBi
+beta = 2;
+gamma = 3.6;
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+theta = -pi:0.01:pi;
+
+G = alpha * ( sin(beta .* theta) ./ (beta .* theta)) .^ gamma;
+
+polar_dB(theta, G, 40, 2.5, 24);
 
 # Running a FERS Simulation
 Now that we have the simulation files, we can run the simulation. Go to the folder where you have saved the ``.fersxml`` file(s) and call FERS:  
