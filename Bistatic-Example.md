@@ -247,53 +247,57 @@ The first is to use two different simulation files, one for the reference channe
 ## 2. Combined Reference and Surveillance File
 If you want to use a single file for a more realistic simulation, i.e. where the direct path interference is present in the surveillance channel, use a single reference and surveillance file as shown:
 ### Single File [bistatic.fersxml]
-    <?xml version="1.0"?>
-    <!--Simulation of Tx, Rx, and Target flying in straight line using single .fersxml-->
-    <!--Run 'xmllint --format --recover SingleTarget.fersxml --output SingleTarget.fersxml' to indent file-->
+    <!--Simulation surveillance channel with Rx as (0,0) and height of 116m and Tx as (-6640m,-10763m) and height of 1056m. Flying target 
+    at (19018m,3204m) and height 5000m at t = 0s and at (19012m,3197m) and height 5000m at t = 1s-->
     <!DOCTYPE simulation SYSTEM "../../fers-xml.dtd">
-    <simulation name="SingleTaget">
-
+    <simulation name="sim1">
+  
     <parameters>
      <starttime>0</starttime>
-     <endtime>180</endtime> <!-- This is a 180 second simulation -->
-     <c>299792458</c>
-     <rate>204800</rate> <!-- Baseband sample rate of 204.8 KHz -->
+     <endtime>1</endtime>
+     <rate>500000</rate>
      <adc_bits>16</adc_bits>
-     <interprate>1000</interprate>
-     <oversample>1</oversample>
-     <export binary="true" csv="false" xml="false"/>
+     <export binary="true" csvbinary="false" xml="false"/>
     </parameters>
-    
-    <pulse name="TxWaveform" type="file" filename="../../../Waveforms/txWaveFormNormalised.h5">
-     <power>16400</power> <!-- 10 kW * 2.15 dB (to create EIRP of dipole type pattern) -->
-     <carrier>89e6</carrier>
+
+    <pulse name="pulse1" type="file" filename="waveform.h5">
+     <power>10e3</power>
+     <carrier>89e6</carrier> <!-- VHF Band -->
     </pulse>
-    <timing name="TxClock">
-     <frequency>204800</frequency> <!-- Sampling at 204.8 KHz -->
+
+    <timing name="clock">
+    <frequency>89e6</frequency>
     </timing>
-    <timing name="RxClock">
-     <frequency>204800</frequency> <!-- Sampling at 204.8 KHz -->
-     <random_freq_offset>0.01</random_freq_offset><!-- Approximately 50 ppb, typical for good OCXO -->
-    </timing>
-    
-    <antenna name="RxYagiAntenna" pattern="sinc">
-     <efficiency>1</efficiency> <!-- See the antenna pattern calculator below -->
-     <alpha>5.2481</alpha><!-- 7.2 dBi -->
-     <beta>2</beta>
-     <gamma>3.6</gamma>
-    </antenna>
-  
-    <antenna name="TxIsoAntenna" pattern="isotropic">
-     <efficiency>1</efficiency>
+
+    <antenna name="isotropic" pattern="isotropic">
     </antenna>
 
-    <!-- TxRxBaseLine is 74460m for Tx to Rx-->
-    <platform name="TxPlatform">
-     <motionpath interpolation="static">
+    <platform name="Transmitter">
+     <motionpath>
       <positionwaypoint>
-       <x>258804.41</x>
-       <y>6228720.84</y>
-       <altitude>397</altitude>
+       <x>-6440</x>
+       <y>-10760</y>
+       <altitude>1056</altitude>
+       <time>0</time>
+      </positionwaypoint>
+     </motionpath>
+     <fixedrotation>
+      <startazimuth>0.0</startazimuth>
+      <startelevation>0</startelevation>
+      <azimuthrate>0</azimuthrate>
+      <elevationrate>0</elevationrate>
+     </fixedrotation>
+     <transmitter name="Tx" type="pulsed" antenna="isotropic" pulse="pulse1" timing="clock">      
+      <prf>1</prf> <!-- make this 0.1 for a 10s simulation-->
+     </transmitter>
+    </platform>
+
+    <platform name="Reference_Rx">
+     <motionpath>
+      <positionwaypoint>
+       <x>1.0</x>
+       <y>0.0</y>
+       <altitude>116.0</altitude>
        <time>0</time>
       </positionwaypoint>
      </motionpath>
@@ -303,81 +307,89 @@ If you want to use a single file for a more realistic simulation, i.e. where the
       <azimuthrate>0</azimuthrate>
       <elevationrate>0</elevationrate>
      </fixedrotation>
-     <transmitter name="Tx" type="continuous" antenna="TxIsoAntenna" pulse="TxWaveform" timing="TxClock">
-      <prf>0.001</prf>
-     </transmitter>
-    </platform>
-     
-    <platform name="RefRxPlatform">
-     <motionpath interpolation="static">
-      <positionwaypoint>
-       <x>287942.01</x>
-       <y>6297267.09</y>
-       <altitude>241</altitude>
-       <time>0</time>
-      </positionwaypoint>
-     </motionpath>
-     <fixedrotation>
-      <startazimuth>204.2</startazimuth><!-- towards Tx -->
-      <startelevation>0</startelevation><!-- horizontal -->
-      <azimuthrate>0</azimuthrate>
-      <elevationrate>0</elevationrate>
-     </fixedrotation>
-     <receiver name="RefRx" type="continuous" antenna="RxYagiAntenna" timing="RxClock">
-      <prf>0.001</prf>
+     <receiver name="ref" type="pulsed" antenna="isotropic" pulse="pulse1" timing="clock">      
       <window_skip>0</window_skip>
-      <window_length>180</window_length>
-      <noise_temp>438.4</noise_temp><!--4 dB NF as per the minimal frontend -->
-    </receiver>
-    </platform>
-    
-    <platform name="SurvRxPlatform">
-     <motionpath interpolation="static">
-      <positionwaypoint>
-       <x>287946.01</x><!-- 6m East of ref antenna (to be pedantic) -->
-       <y>6297267.09</y>
-       <altitude>241</altitude>
-       <time>0</time>
-      </positionwaypoint>
-     </motionpath>
-     <fixedrotation>
-      <startazimuth>125</startazimuth><!-- towards middle of flight path -->
-      <startelevation>10</startelevation><!-- slight upwards -->
-      <azimuthrate>0</azimuthrate>
-      <elevationrate>0</elevationrate>
-     </fixedrotation>
-     <receiver name="SurvRx" type="continuous" antenna="RxYagiAntenna" timing="RxClock">
-      <prf>0.001</prf>
-      <window_skip>0</window_skip>
-      <window_length>180</window_length>
-      <noise_temp>438.4</noise_temp><!--4 dB NF as per the minimal frontend -->
+      <window_length>1</window_length> <!-- make this 10 for a 10s simulation--> 
+      <prf>1</prf> <!-- make this 0.1 for a 10s simulation-->
+      <noise_temp>100</noise_temp>
      </receiver>
     </platform>
 
-    <platform name="target1Platform">
-     <motionpath interpolation="linear">
+    <platform name="Surveilance_Rx">
+     <motionpath>
       <positionwaypoint>
-       <x>331995.77</x>
-       <y>6291261.10</y>
-       <altitude>10000.00</altitude>
+       <x>0.0</x>
+       <y>0.0</y>
+       <altitude>116.0</altitude>
+       <time>0</time>
+      </positionwaypoint>
+     </motionpath>
+     <fixedrotation>
+      <startazimuth>0</startazimuth>
+      <startelevation>0</startelevation>
+      <azimuthrate>0</azimuthrate>
+      <elevationrate>0</elevationrate>
+     </fixedrotation>
+     <receiver name="surv" type="pulsed" antenna="isotropic" pulse="pulse1" timing="clock">      
+      <window_skip>0</window_skip>
+      <window_length>1</window_length> <!-- make this 10 for a 10s simulation--> 
+      <prf>1</prf> <!-- make this 0.1 for a 10s simulation-->
+      <noise_temp>100</noise_temp>
+     </receiver>
+    </platform>
+
+    <platform name="aeroplane">
+     <motionpath interpolation="cubic">
+      <positionwaypoint>
+       <x>2000</x>
+       <y>4300</y>
+       <altitude>1600.0</altitude>
        <time>0</time>
       </positionwaypoint>
       <positionwaypoint>
-       <x>305242.56</x>
-       <y>6267172.40</y>
-       <altitude>5000.00</altitude>
-       <time>180</time>
+       <x>2000</x>
+       <y>4000</y>
+       <altitude>1600.0</altitude>
+       <time>1</time>
       </positionwaypoint>
-     </motionpath>
+     </motionpath>    
      <fixedrotation>
       <startazimuth>0.0</startazimuth>
       <startelevation>0.0</startelevation>
       <azimuthrate>0</azimuthrate>
       <elevationrate>0</elevationrate>
      </fixedrotation>
-     <target name="Target1">
+     <target name="wings">
       <rcs type="isotropic">
-       <value>200</value>
+       <value>100</value>
+      </rcs>
+     </target>
+    </platform>
+
+    <platform name="helicopter">
+     <motionpath interpolation="cubic">
+      <positionwaypoint>
+       <x>2000</x>
+       <y>8900</y>
+       <altitude>1600.0</altitude>
+       <time>0</time>
+      </positionwaypoint>
+      <positionwaypoint>
+       <x>2000</x>
+       <y>9000</y>
+       <altitude>1600.0</altitude>
+       <time>1</time>
+      </positionwaypoint>
+     </motionpath>    
+     <fixedrotation>
+      <startazimuth>0.0</startazimuth>
+      <startelevation>0.0</startelevation>
+      <azimuthrate>0</azimuthrate>
+      <elevationrate>0</elevationrate>
+     </fixedrotation>
+     <target name="wings">
+      <rcs type="isotropic">
+       <value>100</value>
       </rcs>
      </target>
     </platform>
@@ -386,6 +398,13 @@ If you want to use a single file for a more realistic simulation, i.e. where the
 **Note: You will need to provide an appropriate input file to do a 180 second simulation**
 **Note: We are using antenna patterns derived using the antenna scrip below:**
 ### Antenna Pattern Function
+
+    % <antenna name="YagiAntenna" pattern="sinc">
+    %  <efficiency>1</efficiency> <!-- See the antenna pattern calculator below -->
+    %  <alpha>5.2481</alpha><!-- 7.2 dBi -->
+    %  <beta>2</beta>
+    %  <gamma>3.6</gamma>
+    % </antenna>
     
     % polar_dB makes plot of gdb=10*log10(g) versus phi
     % phi       = polar angles over [0,2*pi]
