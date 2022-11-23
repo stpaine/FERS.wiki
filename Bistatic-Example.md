@@ -271,6 +271,13 @@ If you want to use a single file for a more realistic simulation, i.e. where the
 
     <antenna name="isotropic" pattern="isotropic">
     </antenna>
+    
+    <antenna name="YagiAntenna" pattern="sinc">
+     <efficiency>1</efficiency>
+     <alpha>5.2481</alpha><!-- 7.2 dBi -->
+     <beta>2</beta>
+     <gamma>3.6</gamma>
+    </antenna>
 
     <platform name="Transmitter">
      <motionpath>
@@ -307,7 +314,7 @@ If you want to use a single file for a more realistic simulation, i.e. where the
       <azimuthrate>0</azimuthrate>
       <elevationrate>0</elevationrate>
      </fixedrotation>
-     <receiver name="ref" type="pulsed" antenna="isotropic" pulse="pulse1" timing="clock">      
+     <receiver name="ref" type="pulsed" antenna="YagiAntenna" pulse="pulse1" timing="clock">      
       <window_skip>0</window_skip>
       <window_length>1</window_length> <!-- make this 10 for a 10s simulation--> 
       <prf>1</prf> <!-- make this 0.1 for a 10s simulation-->
@@ -330,7 +337,7 @@ If you want to use a single file for a more realistic simulation, i.e. where the
       <azimuthrate>0</azimuthrate>
       <elevationrate>0</elevationrate>
      </fixedrotation>
-     <receiver name="surv" type="pulsed" antenna="isotropic" pulse="pulse1" timing="clock">      
+     <receiver name="surv" type="pulsed" antenna="YagiAntenna" pulse="pulse1" timing="clock">      
       <window_skip>0</window_skip>
       <window_length>1</window_length> <!-- make this 10 for a 10s simulation--> 
       <prf>1</prf> <!-- make this 0.1 for a 10s simulation-->
