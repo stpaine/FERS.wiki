@@ -38,12 +38,9 @@ The first step is creating the pulse signal to be used by the transmitter. The m
     % <amp> is the signal amplitude  
 
      end_freq_comp = (end_freq - start_freq)/(2*time);  
-     fsamp = samp_freq; % set sampling frequency  
-     dt =1/fsamp; % set sampling interval  
-     dur = time; % set signal duration in seconds  
-     tt=0:dt:dur; % create vector of time samples  
-     psi =2*pi*(100+start_freq*tt+end_freq_comp*tt.*tt); % set argument for chirp function  
-     xx=amp*cos(psi); % modulate signal
+     dt =1/samp_freq; % set sampling interval  
+     tt=0:dt:time; % create vector of time samples  
+     xx=hilbert(amp*cos(2*pi*(start_freq*tt+end_freq_comp*tt.*tt))); % modulate signal
     end
 
 The output of waveform needs to be saved to an HDF5 file as follows:  
