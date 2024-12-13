@@ -141,6 +141,8 @@ The roughness factor is a normalised value between 0 and 1, where 0 is infinitel
 # 11. Platforms
 Multiple simulation objects can be attached to a platform by including them as child nodes under the platform node. These objects will change their position and orientation as defined by the platform’s rotations and translations.
 
+### Position Waypoint
+
     <platform name=platform_name>
       <motionpath interpolation=interpolation_type>
        <positionwaypoint>
@@ -172,26 +174,31 @@ Multiple simulation objects can be attached to a platform by including them as c
       </fixedrotation>
     </platform>
 
-### Waypoint
+### Rotation Waypoint
 
-    <platform name=platform_name interpolation=interpolation_type>
-      <rotationwaypoint>
-       <elevation>elevation_angle_0</elevation>
-       <azimuth>azimuth_angle_0</azimuth>
-       <time>time_0</time>
-      </rotationwaypoint>
+    <platform name=platform_name>
+      <rotationpath interpolation=interpolation_type>
+        <rotationwaypoint>
+          <elevation>elevation_angle_0</elevation>
+          <azimuth>azimuth_angle_0</azimuth>
+          <time>time_0</time>
+        </rotationwaypoint>
              .
              .
              .
-      <rotationwaypoint>
-       <elevation>elevation_angle_N</elevation>
-       <azimuth>azimuth_angle_N</azimuth>
-       <time>time_N</time>
-       </rotationwaypoint>
-       </platform>
+        <rotationwaypoint>
+          <elevation>elevation_angle_N</elevation>
+          <azimuth>azimuth_angle_N</azimuth>
+          <time>time_N</time>
+        </rotationwaypoint>
+      </rotationpath>
+    </platform>
 
 ## Important:
 * Supported interpolation types (interpolationtype): "linear", "cubic", "static.
+* Azimuth and elevation angles in radians.
+* Azimuth in the x-y plane (relative to x-axis).
+* Elevation in the x-z plane (relative to x-axis).
 
 # 12. XML Gain Patterns
     <elevation>
