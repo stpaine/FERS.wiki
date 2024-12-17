@@ -48,6 +48,41 @@ NOTE: "(bool)" must be either "true" or "false" wherever it is used.
   * Parabolic: gainpattern="parabolic" (also include "diameter" child node)
   * Gaussian: gainpattern="gaussian" (also include "azscale" and "elscale" child nodes to set the elevation and azimuth scale)
 
+## Example XML Definition:
+```
+<?xml version="1.0" ?>
+<antenna>
+    <elevation>
+        <gainsample>
+            <angle>-3.141592653589793</angle>
+            <gain>-67.72629459922314</gain>
+        </gainsample>
+        <gainsample>
+            <angle>-1.0471975511965979</angle>
+            <gain>8.474856155641872</gain>
+        </gainsample>
+        <gainsample>
+            <angle>1.0471975511965974</angle>
+            <gain>8.474856155641879</gain>
+        </gainsample>
+    </elevation>
+    <azimuth>
+        <gainsample>
+            <angle>-3.141592653589793</angle>
+            <gain>-inf</gain>
+        </gainsample>
+        <gainsample>
+            <angle>-1.0471975511965979</angle>
+            <gain>-1410.7715766537192</gain>
+        </gainsample>
+        <gainsample>
+            <angle>1.0471975511965974</angle>
+            <gain>-1410.771576653718</gain>
+        </gainsample>
+    </azimuth>
+</antenna>
+```
+
 # 5. Receivers
     <receiver name=receiver_name antenna=antenna_name timing=clock_name nodirect="(bool)" nopropagationloss="(bool)">
       <window_skip>skip_time</window_skip>
@@ -199,50 +234,3 @@ Multiple simulation objects can be attached to a platform by including them as c
 * Azimuth and elevation angles in radians.
 * Azimuth in the x-y plane (relative to x-axis).
 * Elevation in the x-z plane (relative to x-axis).
-
-# 12. XML Gain Patterns
-    <elevation>
-      <gain>gain_sample0</gain>
-      <angle>angle0</angle>
-             .
-             .
-             .
-      <gain>gain_sampleN</gain>
-      <angle>angleN</angle>
-    </elevation>
-
-    <azimuth>
-      <gain>gain_sample0</gain>
-      <angle>angle0</angle>
-             .
-             .
-             .
-      <gain>gain_sampleN</gain>
-      <angle>angleN</angle>
-    </azimuth>
-
-### OR
-
-    <elevation>
-      <gain>gain_sample_E0</gain>
-      <angle>angle_E0</angle>
-    </elevation>
-    
-    <azimuth>
-      <gain>gain_sample_A0</gain>
-      <angle>angle_A0</angle>
-    </azimuth>
-             .
-             .
-             .
-    <elevation>
-      <gain>gain_sample_EN</gain>
-      <angle>angle_EN</angle>
-    </elevation>
-    
-    <azimuth>
-      <gain>gain_sample_AN</gain>
-      <angle>angle_AN</angle>
-    </azimuth>
-
-* The 1st format seems likely considering the way the XML parsing code handles pre-defined gain patterns but the 2nd format makes more sense. Testing Required.
