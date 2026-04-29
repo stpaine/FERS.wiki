@@ -1,3 +1,5 @@
+## FERS IS CURRENTLY UNDER HEAVY DEVELOPMENT AND THIS IS CURRENTLY OUT OF DATE
+
 ## Introduction
 FERS is the Flexible, Extensible Radar and Sonar Simulator. It aims to simulate the behaviour of next generation radar and sonar systems. FERS has been under active development since March 2006, and is neither feature complete nor fully tested.
 
