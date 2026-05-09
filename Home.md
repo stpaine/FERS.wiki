@@ -1,28 +1,74 @@
-## FERS IS CURRENTLY UNDER HEAVY DEVELOPMENT AND THIS IS CURRENTLY OUT OF DATE
+# FERS Documentation
 
-## Introduction
-FERS is the Flexible, Extensible Radar and Sonar Simulator. It aims to simulate the behaviour of next generation radar and sonar systems. FERS has been under active development since March 2006, and is neither feature complete nor fully tested.
+FERS is the Flexible Extensible Radar Simulator. It simulates radar signals at the I/Q sample level so you can build a radar scenario, run it, and analyze the generated receiver data.
 
-## FERS currently supports  
-Continuous Wave and Pulsed Radars  
-Multistatic and Monostatic Radars  
-Networked Radars  
+FERS is useful when you need to study how radar waveforms, platform motion, timing, antenna gain, propagation loss, target RCS, and receiver configuration affect the signal that appears at a receiver.
 
-FERS is under development as part of an ongoing project at the Radar Remote Sensing Group, part of the Department of Electrical Engineering at the University of Cape Town.
+## What FERS Can Simulate
 
-## What FERS Does
-FERS takes an XML description of a scene, with one or more transmitters, one or more receivers and zero or more targets. Using the parameters (such as sample rate, carrier frequency, etc) defined in the XML script, FERS generates the waveform that the receivers will see.
+FERS can model:
 
-FERS works with any arbitrary number of receivers and transmitters (monostatic and multistatic), works with continuous wave and pulsed radar systems, and can simulate a radar using any pulse shape. The simulator currently simulates the amplitude, phase, Doppler and noise effects of a radar system. Simulation of other channel effects (such as multipath, fading, scattering, etc) is currently being considered. For more information, see [HERE](https://github.com/stpaine/FERS/wiki/Basic-Example).
+- Pulsed radar using complex baseband waveform files.
+- Continuous-wave radar.
+- FMCW linear chirps and triangular chirps.
+- Monostatic radars, where the transmitter and receiver are attached to the same platform.
+- Bistatic or multistatic layouts, where transmitters, receivers, and targets are on separate moving platforms.
+- Multiple transmitters, receivers, radars, and targets in the same scenario.
+- Platform motion with static, linear, or cubic interpolation.
+- Platform pointing with fixed-rate rotation or waypoint-based rotation.
+- Isotropic, analytic, XML, and file-backed antenna patterns.
+- Constant, file-backed, and fluctuating target RCS.
+- Receiver thermal noise.
+- Timing frequency offset, phase offset, random offset, and phase-noise entries.
+- Optional schedules that turn transmitters and receivers on only during selected time periods.
+- KML scene export for geospatial inspection.
+- HDF5 result output for Python, MATLAB, Julia, C++, or other analysis tools.
 
-## Current Git Projects
-FERS - https://github.com/stpaine/FERS  
-FERS GUI - https://github.com/stpaine/FERS_GUI
+## What FERS Does Not Do
 
-***
+FERS is not a full electromagnetic solver. It does not calculate detailed scattering from CAD geometry, terrain, buildings, sea clutter, weather, or material models.
 
-### [Installing FERS](https://github.com/stpaine/FERS/wiki/Installing-FERS)
+Current limitations to keep in mind:
 
-***
+- Multipath from terrain, ground bounce, buildings, and reflectors is not part of the current XML model.
+- Clutter and environmental propagation effects are not modeled as first-class scenario objects.
+- Target shape is represented through RCS values or RCS pattern files, not physical meshes.
+- Built-in FMCW support is available but still marked alpha in the project README.
+- CW support is available but still marked beta in the project README.
+- The XML schema validates structure, but some physical limits are checked only when FERS loads or runs the scenario.
 
-Please use git to log issues and update documentation if you can. The more help we can get to make this more user friendly, the better off we will be for it.
+## Common Workflow
+
+1. Install and build FERS.
+2. Write a `.fersxml` scenario, or build one visually with `fers-ui`.
+3. Run the scenario with `fers-cli` or the Simulation Run view in `fers-ui`.
+4. Inspect the generated HDF5 result files.
+5. Analyze the I/Q data with your own scripts.
+6. Optionally export KML to inspect platform geometry.
+
+```bash
+./build/release/packages/fers-cli/fers-cli examples/fmcw_monostatic_dechirp/example.fersxml --out-dir=./results
+```
+
+## Main Documentation Pages
+
+- [[Installing FERS]]: install prerequisites, build the CLI, build tests, and install locally.
+- [[Using FERS]]: the normal end-to-end workflow from scenario file to HDF5 output.
+- [[FERS CLI]]: command-line options and examples.
+- [[FERS UI]]: visual scenario building, asset reuse, simulation runs, KML generation, and UI limitations.
+- [[libfers]]: when and how to use the FERS library from another application.
+- [[XML Schema Reference]]: every XML element, attribute, parameter, unit, and practical caveat.
+- [[Examples]]: walkthroughs of the scenarios in the `examples/` directory.
+- [[Simulation Pipelines]]: Mermaid diagrams showing how FERS runs pulsed, CW, and FMCW simulations.
+
+## Migrating Old Scenarios
+
+Older FERS XML used names such as `<pulse>`, `pulse="..."`, and inline radar mode attributes. Current FERS uses `<waveform>`, `waveform="..."`, and explicit mode blocks such as `<pulsed_mode>`, `<cw_mode>`, and `<fmcw_mode>`.
+
+Use the migration script as a starting point:
+
+```bash
+python3 scripts/migrate_fers_xml.py old_scenario.fersxml new_scenario.fersxml
+```
+
+Always inspect migrated files before using them. The migrator removes deprecated `<export>` settings and unsupported legacy `<multipath>` blocks because they do not map to the current scenario model.

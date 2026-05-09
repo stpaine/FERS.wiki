@@ -1,6 +1,11 @@
-### [Home](https://github.com/WizeGye/FERS/wiki/Home)  
-### [Installing FERS](https://github.com/WizeGye/FERS/wiki/Installing-FERS)  
-### [Monostatic Example](https://github.com/WizeGye/FERS/wiki/Monostatic-Example)
-### [Bistatic Example](https://github.com/WizeGye/FERS/wiki/Bistatic-Example)
-### [XML Guide](https://github.com/WizeGye/FERS/wiki/XML-Guide)  
-### [FERS GUI](https://github.com/WizeGye/FERS_GUI)
+## FERS
+
+- [[Home]]
+- [[Installing FERS]]
+- [[Using FERS]]
+- [[FERS CLI]]
+- [[FERS UI]]
+- [[libfers]]
+- [[XML Schema Reference]]
+- [[Examples]]
+- [[Simulation Pipelines]]

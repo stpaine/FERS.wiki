@@ -1,110 +1,142 @@
-# Local Installation
+# Installing FERS
 
-***
+This page covers the normal build used by FERS users who want to run scenarios with `fers-cli`. The desktop UI has extra requirements, but the simulator and CLI are built with CMake, Ninja, and vcpkg.
 
-NOTE: You can also use windows 10's new Windows Subsystem for Linux (WSL) and run FERS on Windows. Please see [HERE](https://docs.microsoft.com/en-us/windows/wsl/install-win10) on setting up WSL. Once setup, follow the instructions below.
+## Requirements
 
-***
+Install:
 
-Before following the steps below, please make sure you have run the standard apt updates:
+- A C++23 compiler: GCC 11 or newer, Clang 14 or newer, or MSVC v143 or newer.
+- CMake 3.22 or newer.
+- Ninja.
+- vcpkg.
+- Bun, if you want to use the repository's JavaScript tooling or the desktop UI.
+- Rust and the Tauri platform prerequisites, only if you want to build the desktop UI.
 
-    sudo apt update && sudo apt upgrade
+Set `VCPKG_ROOT` before configuring FERS:
 
-***
+```bash
+export VCPKG_ROOT=/path/to/vcpkg
+```
 
-## Ubuntu 14.04
-### Step 1
-FERS depends on a number of external libraries, which you need to install before attempting to build FERS. The libraries you need to have installed are:
+Windows PowerShell:
 
-* Boost (at least boost::threads, boost::system and boost::random header) which is available freely from http://www.boost.org
-* FFTW3 which is available freely from http://www.fftw3.org
-* libhdf5
-* TinyXML which is available freely from http://sourceforge.net/projects/tinyxml/
+```powershell
+$env:VCPKG_ROOT = "C:\path\to\vcpkg"
+```
 
-On a Debian or Ubuntu system (or pretty much any other decent GNU/Linux distribution) these libraries should be available pre-packaged for your installing pleasure.
+FERS can sometimes find vcpkg automatically, but setting `VCPKG_ROOT` avoids ambiguity.
 
-FERS also depends on the cmake system. This system can generate makefiles, VC++ projects, KDevelop projects and more from the FERS sources. Please install cmake before attempting to build FERS.
+## Get The Repository
 
-To make sure you have the correct libraries, use the line below:
+```bash
+git clone https://github.com/stpaine/FERS.git
+cd FERS
+```
 
-    sudo apt-get install libboost-all-dev libfftw3-dev libhdf5-dev libhdf5-serial-dev build-essential cmake cmake-qt-gui python-all-dev libtinyxml-dev
+If you plan to use the UI or repository tooling, install the JavaScript dependencies:
 
-### Step 2
-Download and extract the zip.
+```bash
+bun install
+```
 
-### Step 3
-cd into the extacted directory:  
+## Build The Simulator And CLI
 
-    mkdir build  
-    cd build  
-    cmake ../  
-    make  
+From the repository root:
 
-A "fers" binary will be then be placed in the "src" directory which can be copied to a location of your choice.
+```bash
+cmake --preset=release
+cmake --build --preset=release
+```
 
-### Step 4
-The next step is to install the binary such that it can be called from any location:
+The CLI executable is created at:
 
-    sudo make install  
-    sudo ldconfig
+| Platform | Path |
+| --- | --- |
+| Linux/macOS | `build/release/packages/fers-cli/fers-cli` |
+| Windows | `build/release/packages/fers-cli/fers-cli.exe` |
 
-Note: FERS can be build in debug mode by replacing the "cmake ../" with cmake -DCMAKE_BUILD_TYPE=Debug ../
-Note it is advisable use separate build folders for release and debug builds.
+Run a quick check:
 
-## Ubuntu 15+
-### Step 1
-Ubuntu 15+ has a few issues with the hdf5 libraries. As a result, we need to manually link to these files. The same files that are required for ubuntu 14 are required for ubuntu 15+.
+```bash
+./build/release/packages/fers-cli/fers-cli --version
+```
 
-Install the following prerequisites using ​sudo apt-get install
-* libboost-all-dev
-* libfftw3-dev
-* libhdf5-dev
-* libhdf5-serial-dev
-* cmake
-* cmake-qt-gui
-* python-all-dev
-* libtinyxml-dev
+On Windows:
 
-These can be installed using:  
+```powershell
+.\build\release\packages\fers-cli\fers-cli.exe --version
+```
 
-    sudo apt-get install libboost-all-dev libfftw3-dev libhdf5-dev libhdf5-serial-dev build-essential cmake cmake-qt-gui python-all-dev libtinyxml-dev
+## Install FERS
 
-### Step 2
-Download and extract the latest FERS code from the main branch. Go into the extracted directory and run the following commands:
-  
-    mkdir build  
-    cd build
+You do not have to install FERS system-wide. You can run the CLI directly from the build directory.
 
-We can try make FERS using ``$ cmake ../`` but it will run into an error. To correct this error, we need to pass the correct lib locations to cmake. If things are all default, we can use the locations mentioned below, however, to quickly locate the files, use ``$ locate filename`` in terminal to find the location of specific .so files if they are missing. To use the ``$ locate`` command, you first need to index things using ``$ sudo updatedb``.
+If you do want to install it:
 
-### Step 3
-> ### Without a GUI
-The easiest is to simply pass the build commands directly through to cmake:
+Linux/macOS:
 
-    cmake -D FERS_LIB_HDF5="/usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5.so" -D FERS_LIB_HDF5_HL="/usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5_hl.so" -D CMAKE_CXX_FLAGS="-I/usr/include/hdf5/serial/" ../
+```bash
+sudo cmake --install build/release
+sudo ldconfig
+```
 
-When "making" the project one has to explicitly link the hdf5 libs to the build. As such one has to pass in building flags. Denote a flag using "-D" flag. The text appearing after the flag represents the variale name (e.g. 'FERS_LIB_HDF5') followed by an "=" and the path enclosed in quotation marks.
+Windows, from an Administrator Developer PowerShell:
 
-> ### With a GUI
-Open the GUI for cmake using ``​$ cmake-gui`` in the terminal. If you ran ``$ cmake ../`` before, you wont need to configure the GUI as it would already be configured, if not then set the location of the source code to the ‘fers’ folder and the location to build libraries as the ‘build’ folder we created. Then click ‘configure’ and select ‘Unix Makefiles’.
+```powershell
+cmake --install build/release
+```
 
-The most common problem is with the HDF5 files which can be found in their default location below:
+The default install prefix is usually `/usr/local` on Linux/macOS and `C:\Program Files (x86)\FERS` on Windows.
 
-FERS_LIB_HDF5:  
-``/usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5.so``  
-FERS_LIB_HDF5_HL:  
-``/usr/lib/x86_64-linux-gnu/hdf5/serial/libhdf5_hl.so``
+## Run The Test Suite
 
-Check ‘Advanced’ and navigate to ‘CMAKE_CXX_FLAGS’. Enter:
-``-I/usr/include/hdf5/serial/``
+Use this when you want to verify your local build:
 
-This is the location of the hdf5.h header file. Now click ‘Configure’ and then ‘Generate’.
+```bash
+cmake --preset=coverage
+cmake --build --preset=coverage --parallel
+ctest --preset=coverage --output-on-failure
+```
 
-### Step 4
-Navigate to the ‘build’ folder we created earlier in terminal and use the ​make command.
+## Build The Desktop UI
 
-    make  
-    sudo make install  
-    sudo ldconfig
+The UI is optional. It requires Bun, Rust, and Tauri prerequisites for your operating system. See [[FERS UI]] for the user workflow and current UI limitations.
 
-FERS can now be called by simply typing ‘fers’ into the terminal
+Development mode:
+
+```bash
+bun ui:dev
+```
+
+Release bundle:
+
+```bash
+bun ui:build
+```
+
+Run these commands from the repository root.
+
+## Platform Notes
+
+### Windows
+
+Use the MSVC toolchain. MinGW is not supported by the top-level build.
+
+Run from a Visual Studio Developer PowerShell with an x64 compiler active. If necessary:
+
+```powershell
+& "C:\Program Files\Microsoft Visual Studio\<VS_VERSION>\<EDITION>\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64
+```
+
+### macOS
+
+A modern compiler is required. Homebrew LLVM is often the easiest way to get current C++23 support. The project recommends `MACOSX_DEPLOYMENT_TARGET=14.0` for local builds.
+
+### Linux
+
+Install the normal build toolchain plus CMake, Ninja, and vcpkg. UI builds also need the Linux packages required by Tauri.
+
+## Docker
+
+Older FERS documentation described a legacy Docker image. That image is not part of the current repository and should not be treated as the supported install path. Use the native CMake/vcpkg build above.
