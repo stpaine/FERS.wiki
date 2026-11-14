@@ -48,7 +48,7 @@ CLI VITA options:
 | `--vita49-fullscale <positive-real>` | Yes, with `--vita49` | Sets fixed ADC full-scale used to scale complex samples to signed int16 IQ. Must be positive and finite. |
 | `--vita49-epoch <unix-nanoseconds>` | No | Sets deterministic VRT UTC epoch as Unix nanoseconds. Must be an unsigned decimal integer that fits the VRT 32-bit UTC seconds field. Maximum accepted value is `4294967295999999999`. |
 | `--vita49-max-udp-payload <bytes>` | No | Caps one UDP datagram payload. Valid range is `64..65507` bytes. Default is `1400`. |
-| `--vita49-queue-depth <packets>` | No | Sets bounded sender queue depth. Valid range is `1..4294967295`. Default is `1024`. |
+| `--vita49-queue-depth <packets>` | No | Sets the steady-state backpressure watermark. Valid range is `1..4294967295`. Default is `1024`. |
 
 When `--vita49` is absent, `fers-cli` uses the default HDF5 backend. When `--vita49` is present, receiver samples are streamed to UDP instead of written through the HDF5 output sink.
 
@@ -131,6 +131,8 @@ queue. Queue pressure does not create dropped packets. Dropped packet counters a
 
 `finalize()` flushes queued packets, emits close context packets for streams that are still open, stops the sender, and returns final stream stats. `core::sim_threading.cpp` reports `Waiting for VITA output stream drain...` before finalization in VITA mode.
 
+A closing context follows the stream's pending data. Its timestamp is the later of the latest context time and the exclusive data end; its delivery deadline follows the last data-packet deadline. A context-only stream closes at its latest context time.
+
 ## Stream IDs
 
 FERS allocates one VRT Stream ID per receiver stream descriptor key:
@@ -178,7 +180,7 @@ The source comment says this is an internal placeholder until FERS obtains or fi
 | VITA 49.2 format bit | Set. |
 | TSI | UTC (`1`). |
 | TSF | Real-time picoseconds (`2`). |
-| Packet count | 4-bit counter, rolls over modulo 16. |
+| Packet count | Per-stream 4-bit counter assigned in send order after deadline sorting; rolls over modulo 16. Failed socket sends consume a count. |
 | Packet size | 32-bit word count of the whole packet/datagram. |
 
 ## Signal Data Packets
@@ -453,6 +455,8 @@ FERS output metadata.
 
 After a VITA run, `fers_get_last_output_metadata_json` includes a top-level `vita49` object. The object is omitted after HDF5 runs and after switching a context back to HDF5.
 
+The CLI saves this JSON as `<sanitized-simulation-name>_metadata.json` in its selected output directory. The filename uses the XML simulation name with bytes outside ASCII letters and digits replaced by `_`. Metadata export failure produces a nonzero CLI exit status.
+
 `vita49` fields:
 
 - `endpoint`: `host:port`
@@ -491,7 +495,7 @@ Each `streams` entry contains:
 - `integer_seconds`
 - `fractional_picoseconds`
 
-`end_sample_time` and `end_timestamp` are exclusive stream-end values from the current stats model.
+`end_sample_time` and `end_timestamp` describe the latest exclusive data end across submitted packets, including blocks submitted out of time order.
 
 ## Live Telemetry Through C API
 

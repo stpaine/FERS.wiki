@@ -50,7 +50,8 @@ flowchart TD
     A[Main .fersxml file] --> B[Expand include files]
     B --> C[Validate DTD and XSD]
     C --> D[Read global parameters]
-    D --> E[Read waveforms]
+    D --> S[Apply master random seed]
+    S --> E[Read waveforms]
     E --> F[Read timing sources]
     F --> G[Read antennas]
     G --> H[Read platforms and motion]
@@ -69,18 +70,17 @@ What can fail here:
 
 ## Event-Driven Simulation
 
-FERS does not simply render every object independently from start to finish. It builds a time-ordered set of events and processes them over the simulation interval.
+FERS builds a time-ordered set of events and processes all events at each admitted timestamp as one batch. Events created at that same timestamp join the batch. Termination is checked between batches, preserving simultaneous receiver completions at the simulation boundary.
 
 ```mermaid
 flowchart TD
     A[Start simulation time] --> B[Schedule initial transmitter and receiver events]
-    B --> C{Next event time}
-    C --> D[Advance platform positions and rotations]
+    B --> C{Admit next timestamp?}
+    C -- yes --> D[Advance platform positions and rotations]
     D --> E[Process continuous streaming signals up to event time]
-    E --> F[Handle event]
-    F --> G{More events before end time?}
-    G -- yes --> C
-    G -- no --> H[Flush remaining streaming and IF data]
+    E --> F[Handle every event at this timestamp]
+    F --> C
+    C -- no --> H[Flush remaining streaming and IF data]
     H --> I[Finish output files]
 ```
 
@@ -229,6 +229,8 @@ flowchart TD
 
 If `if_sample_rate` is omitted, dechirped FMCW is written as legacy full-rate IF output at `<rate> * <oversample>`.
 
+The IF filter can render additional samples internally to complete its response. Exported samples are clipped to the requested simulation extent at the realized IF output rate.
+
 For `<fmcw_from_file>`, the dechirp reference uses the same finite complex samples, including their amplitude and phase
 modulation. Reference playback ends at the file boundary and does not synthesize chirp repetition.
 
@@ -255,14 +257,15 @@ Finalization is where FERS turns simulated receiver voltage samples into the sel
 flowchart TD
     A[Rendered receiver samples] --> B[Add receiver thermal noise]
     B --> C[Apply timing phase effects]
-    C --> D[Find fullscale value]
-    D --> E{adc_bits > 0?}
-    E -- yes --> F[Quantize samples]
-    E -- no --> G[Normalize floating-point samples]
-    F --> H{Output mode}
+    C --> D{Output mode}
+    D -- HDF5 --> E[Measure fullscale value]
+    E --> F{Nonzero fullscale and adc_bits > 0?}
+    F -- yes --> G[Quantize samples]
+    F -- no --> H[Normalize nonzero samples and retain zeros]
     G --> H
     H --> I[Write HDF5 datasets and attributes]
-    H --> J[Emit VITA Signal Data and Context packets]
+    D -- VITA --> J[Convert I/Q to int16 using fixed ADC fullscale]
+    J --> K[Emit VITA Signal Data and Context packets]
 ```
 
 Important output behavior:
@@ -270,6 +273,6 @@ Important output behavior:
 - Stored samples are normalized.
 - Use the HDF5 `fullscale` attribute to reconstruct physical I/Q values.
 - Pulsed outputs write chunk datasets.
-- CW and FMCW outputs write `I_data` and `Q_data`.
+- CW, FMCW, and SFCW outputs write `I_data` and `Q_data`.
 - Metadata attributes describe the receiver mode and sampling settings.
 - VITA output uses configured fixed full-scale; clipping is reported through VITA stream statistics and packet indicators.

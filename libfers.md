@@ -43,9 +43,15 @@ File loading is the normal choice. It resolves relative asset paths and processe
 
 XML-string loading is useful when another application already has the XML in memory. It does not process `<include>` files, so embedded applications should expand includes themselves or load from a file.
 
+XML file and string loads apply `<randomseed>` before constructing timing sources, receivers, and targets. When the seed is omitted, the API generates one and retains it in the scenario parameters; save the serialized scenario to replay that seed. A rejected XML load restores the context's master generator state.
+
+`fers_update_scenario_from_json` replaces the full scenario after successful parsing. A rejected replacement preserves the loaded world, global parameters, and master generator, so the accepted scenario remains available for subsequent edits and runs. Automatically allocated object IDs continue increasing across rejected updates.
+
 ## Running Simulations
 
 A `libfers` simulation run is synchronous: the call does not return until the simulation is finished or has failed.
+
+Pulsed rendering tasks finish before finalizer workers receive their shutdown jobs. The engine joins those workers during normal completion and exception cleanup.
 
 If your application has a UI, run the simulation on a background thread and use the progress callback to update the interface.
 
@@ -109,6 +115,8 @@ After a run, applications can request JSON metadata describing the output files.
 
 Prefer this metadata over hard-coded output assumptions.
 
+Each HDF5 file has one metadata entry, updated as scheduled receiver intervals are written. Streaming segments retain their positions on the shared sample timeline and use a common final scale.
+
 When VITA 49.2 output is selected, the metadata includes a `vita49` section with endpoint, epoch, class ID, fixed
 full-scale, packet sizing, queue depth, and per-stream mode, sample rate, waveform-derived RF reference, packet/sample
 counts, context counts, and timestamps. `late_data_packet_count` and `late_context_packet_count` report the two packet
@@ -120,6 +128,8 @@ not queue overflow.
 `libfers` can generate a KML file from a loaded scenario. Use this when an application needs a "preview scene on a map" action without running the full simulation.
 
 The KML output depends on the scenario's KML/geospatial settings. Check `<origin>` and `<coordinatesystem>` if exported geometry looks wrong. These settings do not affect the signal simulation.
+
+Moving paths use altitude-aware `LineString` geometry, while single-position and zero-duration paths use points. Platform folders identify attached objects, and role colors use built-in viewer symbols.
 
 ## Scenario Preview Features
 

@@ -41,7 +41,7 @@ Root element for one scenario.
 
 | Attribute | Required | Meaning |
 | --- | --- | --- |
-| `name` | Yes | Human-readable scenario name. Used in logs, serialized output, and KML defaults. |
+| `name` | Yes | Human-readable scenario name. Used in logs, serialized output, VITA metadata filenames, and the KML document title. |
 
 Children:
 
@@ -68,7 +68,7 @@ Optional children, in order:
 | --- | --- | --- | --- |
 | `<c>` | m/s | `299792458` | Propagation speed. Use the default for free-space radio propagation. |
 | `<simSamplingRate>` | Hz | `1000` | Geometry interpolation rate used while building pulsed responses. Increase it when fast platform motion needs finer geometry sampling. |
-| `<randomseed>` | integer | random | Seed for repeatable noise and random models. Set this when you want repeatable runs. |
+| `<randomseed>` | integer | generated and retained | Master seed applied before timing sources, receivers, and targets are constructed. The CLI/API retains a generated seed in scenario parameters when this element is omitted. |
 | `<adc_bits>` | bits | `0` | ADC quantization depth. `0` disables quantization and stores normalized floating-point samples. |
 | `<oversample>` | multiplier | `1` | Internal oversampling factor. Valid range is `1` to `8`. FMCW waveform aliasing checks use `<rate> * <oversample>`. Most final output is still written at `<rate>`, but legacy dechirped FMCW output without `<if_sample_rate>` is written at `<rate> * <oversample>`. |
 | `<rotationangleunit>` | `deg` or `rad` | `deg` | Unit used by platform rotation values. |
@@ -378,7 +378,7 @@ Pattern notes:
 | `sinc` | Analytic sinc-shaped gain pattern controlled by `alpha`, `beta`, and `gamma`. |
 | `gaussian` | Analytic Gaussian beam controlled by `azscale` and `elscale`. |
 | `squarehorn` | Approximate square horn aperture model using `diameter`. |
-| `parabolic` | Approximate parabolic dish model using `diameter`. |
+| `parabolic` | Circular-aperture dish model using `diameter`. Boresight power gain is `efficiency * (pi * diameter / wavelength)^2`, continuous with the off-axis pattern. |
 | `xml` | Uses a standalone antenna-pattern XML file. |
 | `file` | Uses an HDF5 antenna pattern file. |
 
@@ -517,6 +517,8 @@ Schedules are optional. They restrict when a transmitter or receiver is active.
 | `end` | seconds | End time of the active interval. Must be after `start`. |
 
 If no schedule is supplied, the object is active for the full simulation.
+
+Streaming sample ranges use an exclusive end index. An end time exactly on the sample grid retains the samples before that boundary; an off-grid end uses the next sample index. Floating-point round-off at an exact boundary is snapped to the grid. At 2 MHz, an interval from `0` to `0.00032` seconds contains 640 samples.
 
 ## Radar Modes
 

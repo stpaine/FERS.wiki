@@ -28,7 +28,7 @@ A scenario describes the radar scene, not the analysis you want to run afterward
 At a high level it contains:
 
 - Global settings, such as start time, end time, sample rate, and KML/geospatial reference settings.
-- Waveforms, including pulsed files, finite HDF5-backed CW/FMCW signals, generated CW tones, and generated FMCW chirps.
+- Waveforms, including pulsed files, finite HDF5-backed CW/FMCW signals, generated CW tones, generated FMCW chirps, and stepped-frequency sweeps.
 - Timing sources, which model oscillator frequency, phase, and noise behavior.
 - Antennas, which determine gain as a function of direction.
 - Platforms, which move through the scene.
@@ -90,9 +90,13 @@ Q_data
 
 For FMCW with dechirping enabled, these datasets contain the dechirped IF output. Without dechirping, they contain the received complex baseband signal. File-backed CW/FMCW sources stop after their final HDF5 sample and do not wrap implicitly. File-backed FMCW metadata reports sampled duration and count instead of inferred analytic chirp parameters. SFCW output is raw streaming complex baseband; the HDF5 metadata records the step timing and RF frequencies needed for downstream range-profile reconstruction.
 
+Scheduled receiver intervals share one file and sample timeline. Later intervals extend the same datasets, gaps between active intervals contain zeros, and the completed file uses one `fullscale` value across all intervals. Output metadata contains one entry per file with its receiver segments and sample ranges.
+
 ## Reconstruct Physical I/Q Values
 
 FERS normalizes stored samples. To recover the physical sample values, multiply by the `fullscale` attribute.
+
+An all-zero window has `fullscale = 0` and retains zero-valued I/Q samples with ADC quantization enabled or disabled.
 
 ```python
 import h5py
@@ -120,7 +124,7 @@ Use the metadata whenever possible instead of hard-coding assumptions in analysi
 
 ### SFCW HDF5 Metadata
 
-Complete native SFCW metadata uses this hierarchy:
+SFCW metadata is stored in HDF5 groups:
 
 ```text
 /metadata/sfcw
@@ -136,7 +140,7 @@ Complete native SFCW metadata uses this hierarchy:
 
 Each source group records transmitter and waveform identity. Its `waveform` group records carrier, step grid, dwell timing, sweep count, and derived range values. Each segment group records schedule bounds, first emitted step time, and emitted step count when available. This hierarchy represents every SFCW source in a receiver output and is semantically equivalent to `sfcw_sources` inside `fers_metadata_json`.
 
-Root-level `sfcw_*` attributes remain compatibility summaries for single-source files. They do not contain source or schedule nesting and must not be treated as complete multi-source metadata. `sfcw_flat_attributes_are_summary` marks this explicitly, while `sfcw_metadata_path` points to the complete native hierarchy.
+Root-level `sfcw_*` attributes remain compatibility summaries for single-source files. They do not contain source or schedule nesting and must not be treated as complete multi-source metadata. `sfcw_flat_attributes_are_summary` marks this explicitly, while `sfcw_metadata_path` points to the complete hierarchy.
 
 ## Sample Rates
 
@@ -178,10 +182,12 @@ KML export helps inspect platform paths and scenario geometry in a map or geospa
 Default output:
 
 ```text
-<out-dir>/<scenario-name>.kml
+<out-dir>/<scenario-file-stem>.kml
 ```
 
 KML generation uses the scenario's KML/geospatial `<origin>` and `<coordinatesystem>` settings to place exported geometry in latitude/longitude. These settings do not affect the signal simulation.
+
+Moving platforms are exported as altitude-aware `LineString` paths; single-position or zero-duration paths use points. Platform folders describe attached transmitters, receivers, and targets. Role colors use the viewer's built-in point symbols.
 
 If KML generation fails, `fers-cli` exits with a nonzero status and logs the reason. Common causes are an invalid output path, missing parent directory, scenario loading failure, or invalid KML/geospatial settings.
 
